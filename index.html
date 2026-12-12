@@ -1161,6 +1161,42 @@ body.detail-open{overflow:hidden;overscroll-behavior:none}
 #merchant-panel [hidden]{display:none!important}#merchant-panel summary{cursor:pointer;padding:7px 0}#merchant-panel form{margin-top:12px}#merchant-status{margin-bottom:0}.pm .promo-photo{display:block;width:100%;height:auto;max-height:340px;object-fit:contain;border-radius:10px;grid-column:1/-1}
 @media(max-width:900px){#v-map .mm{height:clamp(145px,calc(100dvh - 495px),390px);min-height:145px}.mobile-map-list .ca{align-items:flex-start}#v-map .mobile-map-list{margin-top:4px;padding-top:6px}.sp input,.sp select,.sp textarea,#merchant-panel input,#merchant-panel select{font-size:16px}.map-mobile-filter .map-legend{margin:8px}.sp{max-height:100dvh}}
 img.shop-logo{object-fit:contain!important;background:#fff;padding:20px;box-sizing:border-box}
+.mobile-home-title,.mobile-card-price{display:none}
+@media(max-width:900px){
+ header,.hd{background:var(--pa);box-shadow:none}
+ header{border-bottom:1px solid var(--ln)}
+ .hd nav button{border-radius:4px;background:transparent}
+ .hd nav button[aria-current]{border-bottom:2px solid var(--o);color:var(--o);background:transparent}
+ #v-home.on{display:flex;flex-direction:column}
+ #v-home .hero{order:-2;display:block;min-height:0;margin:0;padding:20px 0 8px;background:none;color:var(--ink);border:0;box-shadow:none}
+ #v-home .hl{padding:0}
+ #v-home .hero::before,#v-home .hero::after,#v-home .hh,#v-home .hl p,#v-home .hr,#v-home .gate,#v-home .pop,
+ #v-home .udon-local,#v-home .art-title>img,#v-home .art-section-label>img,
+ #v-home .art-title>p,#v-home .section-head p:not(#near-desc),
+ .decorated-toolbar img,.decorated-toolbar .local-kicker{display:none}
+ .mobile-home-title{display:block;font-size:clamp(23px,5.6vw,32px);line-height:1.35}
+ #v-home .sf{display:flex;gap:8px;width:100%;max-width:none;margin:12px 0 4px;padding:0;background:none;border:0;box-shadow:none}
+ #v-home .sf input{font-size:16px;background:var(--pa);border:1px solid var(--ln);border-radius:8px;color:var(--ink);padding:10px}
+ #v-home .sf .btn,.card-actions .btn,.mobile-map-list .row .btn{border-radius:8px;min-height:44px;box-shadow:none}
+ #cats1{order:-1}
+ #open-merchant,#pwa-banner{order:1;align-self:flex-start;margin-top:12px}
+ #pwa-banner{align-self:stretch;background:var(--pa);border-radius:8px}
+ #pwa-banner img,#pwa-banner small{display:none}
+ .home-section,.page-heading,.decorated-toolbar{background:none;box-shadow:none}
+ .decorated-toolbar{padding-inline:0}
+ .home-section .st{text-align:left}
+ #v-home .art-title h2,#v-home .section-head h2{font-size:20px}
+ #g2.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr));gap:12px;margin-top:16px!important}
+ .card{border-radius:10px;box-shadow:none;min-width:0}
+ .card .bo{padding:12px}
+ .card .r2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+ .card .nm{overflow-wrap:anywhere;text-align:left}
+ .card .ph:has(.illustrative-photo),.card .bd,.card .pr,.card .bo .food-tags,.card .bo .tags,.card .bo p{display:none}
+ .mobile-card-price{display:block;color:var(--ink);font-weight:700;margin-top:6px}
+ .card .bo .mobile-card-price~.price-formats{display:none}
+ .card .bo .r1 h3{min-width:0}
+ .mobile-map-list .ca .it,.sp .bx,.sp .calc{border-radius:10px;box-shadow:none}
+}
 </style>
 </head>
 <body>
@@ -1175,9 +1211,9 @@ img.shop-logo{object-fit:contain!important;background:#fff;padding:20px;box-sizi
 <section class="view" id="v-home">
 <button type="button" class="btn o" id="open-merchant">สำหรับเจ้าของร้าน</button><div class="pwa-banner" id="pwa-banner"><img data-i="pot" alt=""><div class="pwa-copy"><strong>พกอุดรเนทีฟไว้ในมือถือ</strong><small>เปิดเป็นแอปจากหน้าจอหลักได้เลย</small></div><button type="button" class="btn" id="pwa-install">ติดตั้งแอป</button></div>
 <div class="hero">
-<div class="hl"><h1 style="margin:0"><img class="hh" data-i="head" alt="มื้อนี้ หมูกระทะร้านไหนดี?"></h1>
+<div class="hl"><h1 style="margin:0"><img class="hh" data-i="head" alt="มื้อนี้ หมูกระทะร้านไหนดี?"><span class="mobile-home-title">ร้านหมูกระทะในอุดรธานี</span></h1>
 <p>รวมร้านหมูกระทะเด็ดในอุดรธานี คัดสรรมาให้แล้ว ทั้งร้านยอดนิยม ร้านบรรยากาศดี และร้านคุ้มค่าราคาโดนใจ</p>
-<form class="sf" id="sf" role="search"><input id="q" aria-label="ค้นหาร้านหมูกระทะ" placeholder="ค้นหาร้านหมูกระทะในอุดร… (เช่น ร้านดัง, ชาบู, บุฟเฟ่ต์)"><button class="btn">ค้นหา</button></form>
+<form class="sf" id="sf" role="search"><input id="q" aria-label="ค้นหาร้านหมูกระทะ" placeholder="ชื่อร้าน ย่าน หรืออำเภอ"><button class="btn">ค้นหา</button></form>
 <div class="pop">ค้นหายอดนิยม: <button data-c="popular">ร้านดังในอุดร</button><button data-c="buffet">บุฟเฟ่ต์</button><button data-c="near">ใกล้ ม.อุดร</button><button data-k="ในเมือง">โซนในเมือง</button></div></div>
 <div class="hr"><img data-i="hero" alt="หมูกระทะทองเหลืองกำลังย่างหมูสามชั้นและกุ้ง"></div>
 <img class="gate" data-i="gate" alt="">
@@ -1351,7 +1387,7 @@ const hasQ=s=>[s.n,s.z,s.dz,...(s.t||[]),...(s.b||[]),...(s.f||[]),...(s.ty||[])
 const list=()=>SH.filter(s=>hasCat(s)&&hasQ(s)&&(!F.bt||s.bt===F.bt||F.bt==='buffet'&&priceOptions(s).some(x=>x.buffet)||F.bt==='set'&&priceOptions(s).some(x=>x.unit==='ชุด')||F.bt==='head'&&priceOptions(s).some(x=>x.unit==='คน'&&!x.buffet))&&(!F.wt||(F.wt==='y')===!!s.w)&&(!F.dz||s.dz===F.dz||(F.dz==='เมืองอุดรธานี'&&s.dz==='ในเมือง'))&&F.ty.every(t=>(s.ty||[]).includes(t))&&(!F.sea||s.sea===true||s.sea===1)&&(!F.service||services(s).includes(F.service))&&(!F.kind||kinds(s).includes(F.kind))&&(!F.op||isOpen(s)===true)&&(!F.promo||PR.some(p=>p.s===s.id&&act(p)))).sort(srt[F.sort]||srt.r);
 const heart=s=>`<button class="hv" data-f2="${E(s.id)}" aria-pressed="${voted(s.id)}" aria-disabled="${voted(s.id)}" aria-label="${voted(s.id)?'ให้ใจแล้ว':'ให้ใจ'} ${E(s.n)} ${likeCount(s.id)} ใจ" title="${voted(s.id)?'ให้ใจร้านนี้แล้ว':'ให้ใจร้านนี้ได้ครั้งเดียว'}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.5-9.2C1.200 8.600 3 5 6.500 5c2 0 3.700 1.100 5.500 3 1.800-1.900 3.500-3 5.500-3C21 5 22.800 8.600 21.500 11.800 19.500 16.400 12 21 12 21z"/></svg><span class="like-count">${nf(likeCount(s.id))}</span></button>`;
 const chips=s=>`<div class="food-tags">${foodChips(s)}</div><div class="tags">${labs(s).map(t=>`<span class="tag lb">${E(t)}</span>`).join('')}${s.sea?`<span class="tag lb"><img class="ic" src="${IMG.i_shrimp}" alt="">ซีฟู้ด</span>`:''}</div>`;
-const card=s=>{const d=distText(s),prom=PR.find(p=>p.s===s.id&&act(p));return `<article class="card"><div class="ph">${cardPhotoHtml(s)}<div class="bd">${(s.b||[]).slice(0,2).map(b=>`<span class="bg">${E(b)}</span>`).join('')}</div>${priceBadge(s)}</div><div class="bo"><div class="r1"><h3><button class="nm" data-o="${E(s.id)}">${E(s.n)}</button></h3>${heart(s)}</div><div class="r2">${rt(s)} · ${E(s.z)}</div>${d?`<div class="distance">ห่างจากคุณ <b>${d}</b></div>`:''}${hrs(s)}${priceModes(s)}${chips(s)}${prom?`<div class="promo-strip">${ic('gift')}${E(prom.ti)}</div>`:''}<p>${E(s.d)}</p><div class="card-actions"><button class="btn o" data-o="${E(s.id)}">ดูรายละเอียด</button><a class="btn route-link" href="${E(directions(s))}" target="_blank" rel="noopener">เส้นทาง</a><button class="revlink" data-rv="${E(s.id)}">ดูรีวิว</button></div></div></article>`};
+const card=s=>{const d=distText(s),prom=PR.find(p=>p.s===s.id&&act(p));return `<article class="card"><div class="ph">${cardPhotoHtml(s)}<div class="bd">${(s.b||[]).slice(0,2).map(b=>`<span class="bg">${E(b)}</span>`).join('')}</div>${priceBadge(s)}</div><div class="bo"><div class="r1"><h3><button class="nm" data-o="${E(s.id)}">${E(s.n)}</button></h3>${heart(s)}</div><div class="r2">${rt(s)} · ${E(s.z)}</div>${d?`<div class="distance">ห่างจากคุณ <b>${d}</b></div>`:''}${hrs(s)}<div class="mobile-card-price">${displayPrice(s)}${priceInfo(s)?' / '+E(priceInfo(s).unit):''}</div>${priceModes(s)}${chips(s)}${prom?`<div class="promo-strip">${ic('gift')}${E(prom.ti)}</div>`:''}<p>${E(s.d)}</p><div class="card-actions"><button class="btn o" data-o="${E(s.id)}">ดูรายละเอียด</button><a class="btn route-link" href="${E(directions(s))}" target="_blank" rel="noopener">เส้นทาง</a><button class="revlink" data-rv="${E(s.id)}">ดูรีวิว</button></div></div></article>`};
 const empty=`<div class="empty art-empty"><img src="${IMG.searchArt}" alt=""><b>ไม่พบร้านที่ตรงกับตัวกรอง</b><span>ลองล้างตัวกรองหรือใช้คำอื่น</span><button class="btn" data-clear>ล้างตัวกรอง</button></div>`;
 const gl=s=>s.placeId?`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.n+' '+s.dz+' อุดรธานี')}&query_place_id=${encodeURIComponent(s.placeId)}`:s.la==null?`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.n+' '+s.dz+' อุดรธานี')}`:`https://www.google.com/maps/search/?api=1&query=${s.la},${s.lo}`;
 const officialMap=s=>(String(s.dn||"").match(/https:\/\/maps\.app\.goo\.gl\/[A-Za-z0-9]+/)||[])[0]||"";const directions=s=>{if(!goodCoord(s)&&officialMap(s))return officialMap(s);const dest=s.placeId?s.n+' '+s.dz+' อุดรธานี':goodCoord(s)?s.la+','+s.lo:s.n+' '+s.dz+' อุดรธานี';return 'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(dest)+(s.placeId?'&destination_place_id='+encodeURIComponent(s.placeId):'')+'&travelmode=driving'};
