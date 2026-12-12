@@ -1466,7 +1466,7 @@ $('#open-merchant').onclick = () => {
  requestAnimationFrame(()=>$('#merchant-panel').scrollIntoView({block:'center'}));
 };
 const merchantForm = $('#merchant-profile'), merchantStatus = $('#merchant-status');
-let merchantKey = '', merchantShop = null;
+let merchantKey = '', merchantShop = null, requestedShopId = '';
 merchantForm.elements.dz.innerHTML = '<option value="">เลือกอำเภอ</option>' + UDON_DISTRICTS.features.map(f => '<option>'+E(f.properties.name_th)+'</option>').join('');
 function showMerchant(key, profile, claims=[]) {
   merchantKey = key;
@@ -1476,6 +1476,7 @@ function showMerchant(key, profile, claims=[]) {
   merchantForm.reset();
   $('#claim-form').hidden=!key;
   $('#claim-form select').innerHTML=SH.filter(s=>s.id.startsWith('real-')).map(s=>op(s.id,s.n,'')).join('');
+  if(requestedShopId)$('#claim-form select').value=requestedShopId;
   $('#claim-state').textContent=claims.map(c=>(SH.find(s=>s.id===c.shopId)?.n||c.shopId)+' · '+({pending:'รอแอดมินอนุมัติ',approved:'อนุมัติแล้ว',rejected:'ไม่อนุมัติ'}[c.status]||c.status)).join(' / ');
   $('#merchant-key').value = key;
   $('#merchant-key').type = 'password';
@@ -1499,6 +1500,7 @@ document.addEventListener('click',e=>{
  const button=e.target.closest('[data-claim-shop]');
  if(!button)return;
  const id=button.dataset.claimShop;
+ requestedShopId=id;
  location.hash='promo';
  $('#merchant-panel').open=true;
  $('#claim-form select').value=id;
