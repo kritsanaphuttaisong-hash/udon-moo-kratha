@@ -1253,7 +1253,7 @@ const PAGE_SIZE=20,NEAR_LIMIT=6,CLOSING_MINUTES=60;
 const GAS_URL='https://script.google.com/macros/s/AKfycbxZMDnRO6Tkpwd2R2YmD0NUI70MbwMHBK-Dmmk5whYSIKXmXo3RVJWjGavtaG_uFU92/exec';let gasOnline=false,gasStatus='กำลังเชื่อมฐานข้อมูล Google Sheets…',gasLikes={counts:{},mine:[]};
 function gasCall(action,data={}){const req={action,device:stableDevice(),...data};return new Promise((resolve,reject)=>{const done=v=>{if(v?.ok)resolve(v);else reject(Error(v?.error||'เชื่อมฐานข้อมูลไม่สำเร็จ'))};if(window.google?.script?.run){google.script.run.withSuccessHandler(done).withFailureHandler(reject).publicApi(req)}else if(GAS_URL.startsWith('https://script.google.com/')){fetch(GAS_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify(req),redirect:'follow',credentials:'omit'}).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()}).then(done,reject)}else reject(Error('ยังไม่ได้ตั้งค่าฐานข้อมูล'))})}
 function centralStatus(){const t=document.querySelector('#central-status');if(t){t.textContent=gasStatus;t.dataset.online=String(gasOnline)}}
-async function gasRefresh(){try{const d=await gasCall('bootstrap');if(Array.isArray(d.shops)&&d.shops.length)SH=d.shops;const old=new Map(RV.map(x=>[x.id,x.images]));RV=(d.reviews||[]).map(x=>({...x,images:old.get(x.id)||x.images||[]}));PR=d.promos||[];if(Array.isArray(d.externalReviewNotes))externalNotes=d.externalReviewNotes;gasLikes=d.likes||{counts:{},mine:[]};gasOnline=true;gasStatus='เชื่อมต่อฐานข้อมูล Google Sheets แล้ว';all();if(cur)rvList(cur)}catch(e){gasOnline=false;gasStatus='ยังเชื่อมฐานข้อมูลไม่ได้ · แสดงร้านจากชุดสำรอง · กรุณาลองใหม่';console.warn('Database',e.message)}centralStatus()}
+async function gasRefresh(){try{const d=await gasCall('bootstrap');if(Array.isArray(d.shops))SH=d.shops;const old=new Map(RV.map(x=>[x.id,x.images]));RV=(d.reviews||[]).map(x=>({...x,images:old.get(x.id)||x.images||[]}));PR=d.promos||[];if(Array.isArray(d.externalReviewNotes))externalNotes=d.externalReviewNotes;gasLikes=d.likes||{counts:{},mine:[]};gasOnline=true;gasStatus='เชื่อมต่อฐานข้อมูล Google Sheets แล้ว';all();if(cur)rvList(cur)}catch(e){gasOnline=false;gasStatus='ยังเชื่อมฐานข้อมูลไม่ได้ · แสดงร้านจากชุดสำรอง · กรุณาลองใหม่';console.warn('Database',e.message)}centralStatus()}
 async function gasReviews(id){try{const d=await gasCall('reviews',{shopId:id});RV=[...RV.filter(x=>x.s!==id),...(d.reviews||[])];if(cur===id)rvList(id)}catch(e){console.warn('Review sync',e.message)}}
 
 const localPreview=location.protocol==='file:'||['localhost','127.0.0.1','[::1]'].includes(location.hostname);
@@ -1270,7 +1270,7 @@ function photoSource(s){
  const maps='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(s.n+' '+s.dz+' อุดรธานี')+(s.placeId?'&query_place_id='+encodeURIComponent(s.placeId):'');
  return '<a href="'+E(page||maps)+'" target="_blank" rel="noopener">'+(page?'ดูรูปจากหน้าร้านบน Wongnai':'ค้นหารูปร้านใน Google Maps')+'</a>';
 }
-const photos=s=>{const a=([shopLogos[s.id],...(Array.isArray(s.images)?s.images:[s.im]),...(branchPhotos[s.id]||[])]).map(safeMedia).filter(Boolean);return [...new Set(a)].slice(0,20)};
+const photos=s=>{const a=([s.imagesOverride?null:shopLogos[s.id],...(Array.isArray(s.images)?s.images:[s.im]),...(s.imagesOverride?[]:branchPhotos[s.id]||[])]).map(safeMedia).filter(Boolean);return [...new Set(a)].slice(0,20)};
 const hasShopPhoto=s=>photos(s).length>0||(s.ph!=null&&s.ph!==''&&Number.isFinite(+s.ph));const shopImages=s=>{const a=photos(s);if(a.length)return a;if(hasShopPhoto(s))return [IMG['p'+((+s.ph||0)%6)]];const n=Math.abs(Number(String(s.id||'0').replace(/\D/g,''))||0)%6;return [0,1,2].map(i=>IMG['p'+((n+i)%6)])};
 const reviewPhotos=r=>(Array.isArray(r.images)?r.images:[]).map(safeMedia).filter(Boolean).slice(0,5);
 const goodCoord=s=>s.la!==null&&s.lo!==null&&s.la!==''&&s.lo!==''&&Number.isFinite(+s.la)&&Number.isFinite(+s.lo)&&Math.abs(+s.la)<=90&&Math.abs(+s.lo)<=180;
@@ -1293,8 +1293,8 @@ function showPhoto(url){openPhotos([url])}
 function openGallery(id,i=0){const shop=SH.find(s=>s.id===id);if(shop)openPhotos(shopImages(shop),i)}
 function stepPhoto(i){if(galleryOpen.length>1){galleryOpenIndex=(galleryOpenIndex+i+galleryOpen.length)%galleryOpen.length;paintPhoto()}}
 function closePhoto(){$('#photo-view').classList.remove('on');$('#photo-full').removeAttribute('src');galleryRestore?.focus();galleryRestore=null}
-function cardPhotoHtml(s){const a=shopImages(s);return `<button class="card-photo" type="button" data-gallery-shop="${E(s.id)}" data-gallery-index="0" aria-label="เปิดรูปของ ${E(s.n)}"><img class="${shopLogos[s.id]?'shop-logo':hasShopPhoto(s)?'':'illustrative-photo'}" src="${E(a[0])}" alt="${hasShopPhoto(s)?E(s.n):'ภาพประกอบหมูกระทะ ไม่ใช่ภาพจริงของร้าน'}" loading="lazy"><span class="card-photo-count">1 / ${a.length} · ดูรูป</span></button>${a.length>1?'<button type="button" class="card-photo-arrow prev" data-card-photo-step="-1" aria-label="รูปก่อนหน้า">‹</button><button type="button" class="card-photo-arrow next" data-card-photo-step="1" aria-label="รูปถัดไป">›</button>':''}`}
-function moveCardPhoto(t,step){const b=t.classList.contains('card-photo')?t:t.closest('.ph')?.querySelector('.card-photo');if(!b)return;const sh=SH.find(x=>x.id===b.dataset.galleryShop);if(!sh)return;const a=shopImages(sh);if(a.length<2)return;const i=(+b.dataset.galleryIndex+step+a.length)%a.length;b.dataset.galleryIndex=i;b.querySelector('img').src=a[i];b.querySelector('img').classList.toggle('shop-logo',!!shopLogos[sh.id]&&i===0);b.querySelector('.card-photo-count').textContent=(i+1)+' / '+a.length+' · ดูรูป'}
+function cardPhotoHtml(s){const a=shopImages(s);return `<button class="card-photo" type="button" data-gallery-shop="${E(s.id)}" data-gallery-index="0" aria-label="เปิดรูปของ ${E(s.n)}"><img class="${shopLogos[s.id]&&!s.imagesOverride?'shop-logo':hasShopPhoto(s)?'':'illustrative-photo'}" src="${E(a[0])}" alt="${hasShopPhoto(s)?E(s.n):'ภาพประกอบหมูกระทะ ไม่ใช่ภาพจริงของร้าน'}" loading="lazy"><span class="card-photo-count">1 / ${a.length} · ดูรูป</span></button>${a.length>1?'<button type="button" class="card-photo-arrow prev" data-card-photo-step="-1" aria-label="รูปก่อนหน้า">‹</button><button type="button" class="card-photo-arrow next" data-card-photo-step="1" aria-label="รูปถัดไป">›</button>':''}`}
+function moveCardPhoto(t,step){const b=t.classList.contains('card-photo')?t:t.closest('.ph')?.querySelector('.card-photo');if(!b)return;const sh=SH.find(x=>x.id===b.dataset.galleryShop);if(!sh)return;const a=shopImages(sh);if(a.length<2)return;const i=(+b.dataset.galleryIndex+step+a.length)%a.length;b.dataset.galleryIndex=i;b.querySelector('img').src=a[i];b.querySelector('img').classList.toggle('shop-logo',!!shopLogos[sh.id]&&!sh.imagesOverride&&i===0);b.querySelector('.card-photo-count').textContent=(i+1)+' / '+a.length+' · ดูรูป'}
 function rotatePhotos(){if(document.hidden||$('#photo-view').classList.contains('on')||matchMedia('(prefers-reduced-motion: reduce)').matches)return;for(const b of $$('.card-photo')){if(shopLogos[b.dataset.galleryShop])continue;if(!b.closest('.view.on')||b.closest('.ph')?.matches(':hover,:focus-within'))continue;const r=b.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight||r.right<0||r.left>innerWidth)continue;moveCardPhoto(b,1)}if(cur&&$('#sh').classList.contains('on')){const sh=SH.find(x=>x.id===cur);if(sh&&!shopLogos[sh.id]&&shopImages(sh).length>1)chooseGallery((galleryIndex+1)%shopImages(sh).length)}}
 setInterval(rotatePhotos,10000);
 
@@ -1404,8 +1404,8 @@ function sourceNotes(s){return externalNotes.filter(x=>x.shopId===s.id).slice(0,
 function sourceNotesHtml(s){const a=sourceNotes(s);return `<section class="external-note-block"><h5>สรุปรีวิวที่ตรวจสอบจากแหล่งภายนอก (${a.length} รายการ)</h5>${a.length?a.map(x=>`<article class="external-note"><div class="external-note-meta"><strong>${E(x.source)}</strong><small>${E(x.date)}</small></div><p>${E(x.summary)}</p><a href="${E(x.url)}" target="_blank" rel="noopener">เปิดต้นทาง</a></article>`).join(''):'<p class="dn">ยังไม่พบข้อความรีวิวที่ตรวจสอบได้ ดูเพิ่มเติมจากแหล่งเดิมด้านบน</p>'}<small>สรุปเป็นภาษาของเว็บไซต์จากแหล่งอ้างอิง ไม่ใช่ข้อความที่ผู้ใช้ส่งผ่านเว็บไซต์นี้ ราคาและบริการอาจเปลี่ยนแปลง</small></section>`}
 function externalReviews(s){const r=+s.r||0,n=+s.v||0;const src=[...new Set([...(s.reviewSources||[]),s.source].filter(Boolean))];return `<div class="external-reviews"><b>รีวิวจากแหล่งข้อมูลภายนอก</b><div>${n?`<span class="star">★</span> ${r.toFixed(1)} / 5 · ${nf(n)} รีวิว · ${E(s.ratingSource||'ข้อมูลอ้างอิง')}`:'ยังไม่พบจำนวนรีวิวที่ยืนยันได้'}</div>${s.reviewSummary?`<p>${E(s.reviewSummary)}</p>`:''}<div class="external-links"><a href="${E(gl(s))}" target="_blank" rel="noopener">เปิดรีวิวทั้งหมดบน Google Maps</a>${src.map((u,i)=>`<a href="${E(u)}" rel="noopener" target="_blank">แหล่งรีวิว/ข้อมูล ${i+1}</a>`).join('')}</div><small>คะแนนอ้างอิงแยกจากรีวิวที่เขียนในเว็บนี้</small>${sourceNotesHtml(s)}</div>`}
 function rvList(id){const l=revs({id}).sort((a,b)=>b.t-a.t),e=$('#rvl');if(!e)return;e.innerHTML=l.length?l.map(r=>{const st=Math.max(0,Math.min(5,+r.st||0));return `<div class="rvi"><span class="star">${'★'.repeat(st)}</span>${'☆'.repeat(5-st)} · <b>${E(r.n||'ไม่ระบุชื่อ')}</b><div>${E(r.tx)}</div>${reviewGallery(r)}</div>`}).join(''):'<div class="dn">ยังไม่มีรีวิวข้อความในระบบ เป็นคนแรกได้เลย</div>'}
-function gallery(s){const a=shopImages(s);galleryIndex=Math.min(galleryIndex,a.length-1);return `<div class="gallery-main"><div class="ph"><img id="shop-photo" class="${shopLogos[s.id]?'shop-logo':hasShopPhoto(s)?'':'illustrative-photo'}" src="${E(a[galleryIndex])}" alt="${E(s.n)}" data-photo="${E(a[galleryIndex])}"><span class="gallery-count">${(hasShopPhoto(s)?'':'ภาพประกอบ · ')+(galleryIndex+1)+' / '+a.length+' รูป'}</span></div></div>${a.length>1?`<div class="gallery-nav">${a.map((u,i)=>`<button data-gallery="${i}" aria-current="${i===galleryIndex}" aria-label="รูปที่ ${i+1}"><img src="${E(u)}" alt=""></button>`).join('')}</div>`:''}`}
-function chooseGallery(i){const s=SH.find(x=>x.id===cur);if(!s)return;const a=shopImages(s);if(i<0||i>=a.length)return;galleryIndex=i;const img=$('#shop-photo');img.src=a[i];img.classList.toggle('shop-logo',!!shopLogos[s.id]&&i===0);img.dataset.photo=a[i];$('.gallery-count').textContent=(hasShopPhoto(s)?'':'ภาพประกอบ · ')+`${i+1} / ${a.length} รูป`;$$('[data-gallery]').forEach(b=>b.setAttribute('aria-current',+b.dataset.gallery===i))}
+function gallery(s){const a=shopImages(s);galleryIndex=Math.min(galleryIndex,a.length-1);return `<div class="gallery-main"><div class="ph"><img id="shop-photo" class="${shopLogos[s.id]&&!s.imagesOverride?'shop-logo':hasShopPhoto(s)?'':'illustrative-photo'}" src="${E(a[galleryIndex])}" alt="${E(s.n)}" data-photo="${E(a[galleryIndex])}"><span class="gallery-count">${(hasShopPhoto(s)?'':'ภาพประกอบ · ')+(galleryIndex+1)+' / '+a.length+' รูป'}</span></div></div>${a.length>1?`<div class="gallery-nav">${a.map((u,i)=>`<button data-gallery="${i}" aria-current="${i===galleryIndex}" aria-label="รูปที่ ${i+1}"><img src="${E(u)}" alt=""></button>`).join('')}</div>`:''}`}
+function chooseGallery(i){const s=SH.find(x=>x.id===cur);if(!s)return;const a=shopImages(s);if(i<0||i>=a.length)return;galleryIndex=i;const img=$('#shop-photo');img.src=a[i];img.classList.toggle('shop-logo',!!shopLogos[s.id]&&!s.imagesOverride&&i===0);img.dataset.photo=a[i];$('.gallery-count').textContent=(hasShopPhoto(s)?'':'ภาพประกอบ · ')+`${i+1} / ${a.length} รูป`;$$('[data-gallery]').forEach(b=>b.setAttribute('aria-current',+b.dataset.gallery===i))}
 
 const starH=()=>[1,2,3,4,5].map(i=>`<button data-st="${i}" aria-pressed="${i<=stars}" aria-label="${i} ดาว">★</button>`).join('');
 
@@ -1602,7 +1602,93 @@ $('#ca').addEventListener('scroll',()=>{if(Date.now()<mobileSyncUntil||Date.now(
 let taps=0,tt;$('#pt').onclick=()=>{taps++;clearTimeout(tt);tt=setTimeout(()=>taps=0,2500);if(taps>=10){taps=0;openAdmin()}};
 const fld=(k,l,v,ty='text',w='')=>`<label class="${w}">${l}<input data-k="${k}" type="${ty}" value="${E(v??'')}"></label>`;
 const chk=(k,l,v)=>`<label class="k"><input type="checkbox" data-k="${k}"${v?' checked':''}>${l}</label>`;
-async function openAdmin(){const a=$('#ap');$('#ad').classList.add('on');a.innerHTML='<h2>หลังบ้านแอดมิน</h2><p>คำขออ้างสิทธิ์อยู่ในตาราง Claims ของฐานข้อมูลส่วนตัว ตรวจสอบผู้ขอและหลักฐาน แล้วเปลี่ยน status จาก pending เป็น approved เพื่ออนุมัติ หรือ rejected เพื่อปฏิเสธ เจ้าของร้านเข้าสู่ระบบอีกครั้งเพื่อรับสิทธิ์ <a class="btn" href="https://docs.google.com/spreadsheets/d/1jWHZ0KWb4MuJC9pRVQ8FndFmWdWS_iDI1CIDB68Y2YM/edit" target="_blank" rel="noopener">เปิดการตั้งค่าแอดมินและคำขออ้างสิทธิ์</a></p><button class="btn" data-adx>ปิด</button>'}
+function openAdmin(){
+ const panel=$('#ap');
+ $('#ad').classList.add('on');
+ panel.innerHTML=`<h2>จัดการร้าน</h2><form id="admin-login" class="af"><label>รหัสแอดมิน<input name="password" type="password" required autocomplete="current-password"></label><button class="btn">เข้าสู่ระบบ</button></form><p id="admin-status" role="status"></p><div id="admin-editor"></div><p><a href="https://docs.google.com/spreadsheets/d/1jWHZ0KWb4MuJC9pRVQ8FndFmWdWS_iDI1CIDB68Y2YM/edit" target="_blank" rel="noopener">เปิดฐานข้อมูลและคำขออ้างสิทธิ์</a></p><button class="btn o" data-adx>ปิด</button>`;
+ const login=panel.querySelector('form'), status=$('#admin-status'), editor=$('#admin-editor');
+ login.onsubmit=async event=>{
+  event.preventDefault();
+  const password=login.elements.password.value;
+  const button=login.querySelector('button');
+  button.disabled=true;
+  try{
+   const data=await gasCall('adminList',{password});
+   login.reset();
+   login.remove();
+   renderAdminListings(editor,status,password,data);
+  }catch(error){status.textContent=error.message}
+  finally{button.disabled=false}
+ };
+}
+
+function renderAdminListings(editor,status,password,data){
+ const fields=data.fields.filter(k=>!['id','imagesOverride'].includes(k));
+ const structured=new Set(['schedule','ty','services','sets','images','b','c','f','t','reviewSources']);
+ const numeric=new Set(['la','lo','p','r','v','ph']);
+ const labels={n:'ชื่อร้าน',dz:'อำเภอ',z:'ที่อยู่',la:'ละติจูด',lo:'ลองจิจูด',p:'ราคา (บาท)',bt:'รูปแบบราคา',oh:'เวลาเปิด',ch:'เวลาปิด',schedule:'ตารางรายวัน (0 = อาทิตย์)',tel:'เบอร์โทร',d:'รายละเอียด',images:'รูปภาพ',sets:'ชุดอาหารและราคา',source:'ลิงก์ที่มาข้อมูล',priceSource:'ลิงก์ที่มาราคา',priceNote:'หมายเหตุราคา',ty:'ประเภทร้าน',services:'บริการ'};
+ const stateNames={visible:'แสดงบนเว็บ',hidden:'ซ่อน',deleted:'ถังขยะ'};
+ editor.innerHTML='<label>เลือกร้าน<select id="admin-listing"><option value="">เลือกร้าน</option></select></label><div id="admin-fields"></div>';
+ const select=$('#admin-listing'), target=$('#admin-fields');
+ function refreshOptions(id){
+  select.innerHTML='<option value="">เลือกร้าน</option>'+data.shops.map(s=>op(s.id,s.n+' · '+(stateNames[data.statuses[s.id]]||stateNames.visible),id)).join('');
+ }
+ refreshOptions('');
+ select.onchange=()=>{
+  const shop=data.shops.find(s=>s.id===select.value);
+  target.replaceChildren();
+  if(!shop)return;
+  const photos=shop.imagesOverride?shop.images:shopImages(shop).filter(u=>photosForAdmin(shop,u));
+  const form=document.createElement('form');
+  form.className='af';
+  form.innerHTML=fields.map(k=>{
+   const value=k==='images'?photos.join('\n'):structured.has(k)?JSON.stringify(shop[k]??(k==='schedule'?{}:[]),null,2):shop[k]??'';
+   const control=k==='images'||structured.has(k)||k==='d'?'<textarea rows="3" name="'+k+'">'+E(value)+'</textarea>':'<input name="'+k+'" value="'+E(value)+'" '+(numeric.has(k)?'type="number" step="any"':'')+'>';
+   return '<label>'+E(labels[k]||k)+control+'</label>';
+  }).join('')+`<label>เพิ่มรูปจากเครื่อง<input type="file" accept="image/jpeg,image/png,image/webp" id="admin-photo"></label><button class="btn">บันทึก</button><button class="btn o" type="button" data-admin-status="visible">แสดงบนเว็บ</button><button class="btn o" type="button" data-admin-status="hidden">ซ่อนร้าน</button><button class="btn o" type="button" data-admin-status="deleted">ย้ายลงถังขยะ</button>`;
+  target.append(form);
+  const original=Object.fromEntries(new FormData(form));
+  async function run(action,extra){
+   const buttons=form.querySelectorAll('button');
+   buttons.forEach(el=>el.disabled=true);
+   status.textContent='กำลังบันทึก…';
+   try{
+    const result=await gasCall(action,{password,shopId:shop.id,...extra});
+    if(result.shop)Object.assign(shop,result.shop);
+    if(extra.status)data.statuses[shop.id]=extra.status;
+    refreshOptions(shop.id);
+    select.onchange();
+    status.textContent='บันทึกแล้ว';
+    await gasRefresh();
+   }catch(error){status.textContent=error.message}
+   finally{buttons.forEach(el=>el.disabled=false)}
+  }
+  form.onsubmit=async event=>{
+   event.preventDefault();
+   try{
+    const patch={};
+    for(const [key,value] of new FormData(form)){
+     if(value===original[key])continue;
+     patch[key]=key==='images'?value.split(/\r?\n/).map(s=>s.trim()).filter(Boolean):structured.has(key)?JSON.parse(value):numeric.has(key)?(value===''?null:Number(value)):typeof shop[key]==='boolean'?JSON.parse(value):value;
+    }
+    const file=form.querySelector('#admin-photo').files[0];
+    if(file)patch.images=[...(patch.images||photos),await promotionPhoto(file)];
+    if(patch.images)patch.imagesOverride=true;
+    await run('adminSave',{shop:patch});
+   }catch(error){status.textContent=error.message}
+  };
+  form.querySelectorAll('[data-admin-status]').forEach(button=>button.onclick=()=>{
+   const next=button.dataset.adminStatus;
+   if(next==='deleted'&&!confirm('ย้ายร้านนี้ลงถังขยะ? คุณกู้คืนได้ด้วยปุ่มแสดงบนเว็บ'))return;
+   run('adminVisibility',{status:next});
+  });
+ };
+}
+
+function photosForAdmin(shop,url){
+ return shopLogos[shop.id]===url||(branchPhotos[shop.id]||[]).includes(url)||(shop.images||[]).includes(url)||shop.im===url;
+}
+
  
 function renderSetEditor(){const w=$('#set-editor-list');if(!w)return;w.innerHTML=editSets.map((x,i)=>`<div class="set-editor"><div class="row" style="justify-content:space-between;align-items:center"><b>ชุด / ราคา ${i+1}</b><button class="btn o" type="button" data-set-remove="${i}">ลบชุด</button></div><div class="set-grid"><label class="full">ชื่อชุด<input data-set-idx="${i}" data-set-field="name" value="${E(x.name||'')}" placeholder="เช่น ชุด 299"></label><label>ราคา (บาท)<input data-set-idx="${i}" data-set-field="p" type="number" min="0" value="${E(x.p??'')}"></label><label>คิดราคา<select data-set-idx="${i}" data-set-field="unit">${op('set','ต่อชุด',x.unit||'set')}${op('person','ต่อคน',x.unit)}${op('buffet','บุฟเฟ่ต์ / คน',x.unit)}${op('kg','ต่อกิโลกรัม',x.unit)}</select></label><label>สำหรับกี่คน (ถ้าทราบ)<input data-set-idx="${i}" data-set-field="serves" type="number" min="1" value="${E(x.serves??'')}"></label><label class="full">รายการอาหารในชุด<textarea data-set-idx="${i}" data-set-field="desc" rows="2">${E(x.desc||'')}</textarea></label><label class="full">รูปโปสเตอร์ / เมนู<input type="file" accept="image/*" data-set-image="${i}"></label>${x.file?`<span class="photo-hint">เลือกไฟล์แล้ว: ${E(x.file.name)}</span>`:safeMedia(x.image)?`<img src="${E(x.image)}" alt="รูปเมนู">`:''}</div></div>`).join('')}
 function renderShopPhotos(){const w=$('#shop-upload-preview');if(!w)return;for(const a of w.querySelectorAll('img'))if(a.src.startsWith('blob:'))URL.revokeObjectURL(a.src);w.innerHTML=editPhotos.map((x,i)=>`<div class="photo-item"><img src="${E(typeof x==='string'?x:URL.createObjectURL(x))}" alt="รูปร้าน ${i+1}"><button type="button" data-remove-shop="${i}" aria-label="ลบรูป">×</button></div>`).join('');const c=$('#shop-photo-count');if(c)c.textContent=`${editPhotos.length}/20 รูป · รูปแรกใช้เป็นภาพหน้าปก`}
