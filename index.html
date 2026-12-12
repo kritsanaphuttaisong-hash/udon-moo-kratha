@@ -1215,7 +1215,7 @@ body.detail-open{overflow:hidden;overscroll-behavior:none}
 <label class="wide">ชื่อร้าน<input name="n" maxlength="100" required></label><label>อำเภอ<select name="dz" required></select></label><label>โทรศัพท์<input name="tel" type="tel" maxlength="24"></label>
 <label>เวลาเปิด<input name="oh" type="time"></label><label>เวลาปิด<input name="ch" type="time"></label><label class="wide">แนะนำร้าน<textarea name="d" maxlength="400"></textarea></label><label class="wide">ที่อยู่<input name="z" maxlength="250" required></label><label>ละติจูด<input name="la" type="number" step="any" min="-90" max="90" required></label><label>ลองจิจูด<input name="lo" type="number" step="any" min="-180" max="180" required></label>
 <button class="btn o" type="button" id="merchant-location">ใช้พิกัดที่ฉันยืนอยู่</button><button class="btn" type="submit">บันทึกข้อมูลร้าน</button><button class="btn o" type="button" id="merchant-promo">ลงโปรโมชั่นร้านนี้</button><button class="btn o" type="button" id="merchant-logout">ออกจากระบบ</button></form>
-<p role="status" id="merchant-status"></p></details>
+<form id="claim-form" hidden><h3>ขอสิทธิ์แก้ไขร้านที่มีอยู่</h3><label>เลือกร้าน<select name="shopId" required></select></label><label>ชื่อผู้ขอ<input name="name" maxlength="100" required></label><label>เบอร์โทรหรือช่องทางติดต่อ<input name="contact" maxlength="150" required></label><label class="wide">หลักฐานความเป็นเจ้าของร้าน<textarea name="evidence" maxlength="600" required placeholder="ลิงก์เพจร้าน หรือข้อมูลสำหรับให้แอดมินตรวจสอบ"></textarea></label><button class="btn" type="submit">ส่งคำขอให้แอดมินอนุมัติ</button><p id="claim-state" role="status"></p></form><p role="status" id="merchant-status"></p></details>
 <div class="contribute-panel" id="promo-suggest"><h2>ส่งโปรโมชั่นร้าน</h2><p>เจ้าของร้านหรือผู้ใช้ทั่วไปส่งข้อมูลได้ ไม่ต้องสมัครสมาชิก รายการจะขึ้นหน้าเว็บหลังผู้ดูแลตรวจสอบ</p><form id="promo-submit-form"><label>ค้นหาร้าน<input id="promo-shop-search" type="search" placeholder="พิมพ์ชื่อร้านหรืออำเภอ"></label><label>เลือกร้าน<select id="promo-shop" required><option value="">เลือกร้าน</option></select></label><label>ชื่อผู้ส่ง<input name="submitter" maxlength="40" required placeholder="ชื่อที่ใช้ติดต่อ/ชื่อร้าน"></label><label>หัวข้อโปรโมชั่น<input name="title" maxlength="100" required placeholder="เช่น บุฟเฟ่ต์ 199 บาท"></label><label class="wide">รายละเอียดโปรโมชั่น<textarea name="detail" rows="3" maxlength="600" required placeholder="ราคา เงื่อนไข และสิ่งที่ได้รับ"></textarea></label><label>เริ่มวันที่ (ถ้ามี)<input name="from" type="date"></label><label>สิ้นสุดวันที่ (ถ้ามี)<input name="until" type="date"></label><label class="wide">ลิงก์โพสต์จากร้าน (ถ้ามี)<input name="source" type="url" maxlength="500" placeholder="https://..."></label><label class="wide">รูปโปรโมชั่น (ไม่เกิน 8 MB)<input id="promo-photo" type="file" accept="image/jpeg,image/png,image/webp"></label><button class="btn" type="submit">ส่งโปรโมชั่นให้ตรวจสอบ</button><span id="promo-submit-status" class="contribute-status" role="status" aria-live="polite"></span></form></div><div class="reviews-section-head"><h2>โปรโมชั่นที่ตรวจสอบแล้ว</h2></div><div class="pg" id="pg" style="margin:16px 0 40px"></div></section>
 <section class="view" id="v-reviews"><div class="toolbar decorated-toolbar"><div class="page-heading"><img data-i="heartArt" alt=""><div><span class="local-kicker">เสียงจากสายหมูกระทะ</span><h1>รีวิวจากผู้ใช้</h1></div></div><img class="heading-local-art" data-i="udonCollage" alt=""></div><div class="contribute-panel"><h2>มาเล่าความแซ่บให้ฟังแน!</h2><p>เลือกชื่อร้าน ให้ดาว เขียนรีวิว และแนบภาพได้สูงสุด 5 รูป ไม่ต้องสมัครสมาชิก</p><form id="review-start-form"><label>ค้นหาร้าน<input id="review-shop-search" type="search" placeholder="พิมพ์ชื่อร้านหรืออำเภอ"></label><label>เลือกร้าน<select id="review-shop" required><option value="">เลือกร้าน</option></select></label><button class="btn wide" type="submit">เขียนรีวิวร้านนี้</button></form></div><div class="reviews-section-head"><h2>รีวิวจากผู้ใช้เว็บไซต์</h2><p>รีวิวที่ผู้ใช้ส่งผ่านเว็บไซต์นี้</p></div><div class="rv" id="rv" style="margin:16px 0 24px"></div><div class="reviews-section-head"><h2>คะแนนและรีวิวอ้างอิงจากแหล่งภายนอก</h2><p id="source-review-note">คะแนนเดิมจากแหล่งข้อมูลที่ตรวจสอบไว้ ไม่ใช่รีวิวที่เขียนในเว็บไซต์นี้</p></div><div id="source-reviews" class="source-reviews-grid"></div></section>
 <section class="view" id="v-about"><div class="ab" style="max-width:860px">
@@ -1419,7 +1419,7 @@ $('#sp').innerHTML=`<div class="detail-topbar"><button type="button" class="cl" 
 <div class="bx"><h4>${ic('clock')} เวลาเปิด–ปิด</h4><div class="ok">${hoursLabel(s)} ${statusBadge(s)}</div></div>
 ${ps.length?`<div>${ps.map(pm).join('')}</div>`:''}
 <div class="bx"><h4>${ic('menu')} อาหารและประเภทร้าน</h4><div class="tags">${(s.f||[]).map(t=>`<span class="tag">${E(t)}</span>`).join('')}</div><div class="tags" style="margin-top:8px">${(s.ty||[]).map(t=>`<span class="tag lb">${E(t)}</span>`).join('')}${s.sea?`<span class="tag lb">${ic('shrimp')}มีซีฟู้ด</span>`:''}</div></div>
-<div class="bx"><h4>${ic('phone')} ติดต่อและที่ตั้ง</h4><div class="ok">โทร ${E(s.tel||'ยังไม่ระบุเบอร์')}<br>${E(s.z)}</div>${s.source?`<div class="dn">ข้อมูลอ้างอิงจาก ${E(s.sourceKind||'แหล่งข้อมูลสาธารณะ')} <a href="${E(s.source)}" target="_blank" rel="noopener" style="color:var(--o)">ตรวจสอบแหล่งข้อมูล</a> · โปรดสอบถามร้านเพื่อยืนยันราคาและเวลา${s.priceDate?' · ราคาอ้างอิง ณ '+E(s.priceDate):''} </div>`:''}</div>
+<div class="bx"><button class="btn o" type="button" data-claim-shop="${E(s.id)}">อ้างสิทธิ์เป็นเจ้าของร้าน · ขอแก้ไขข้อมูล</button></div><div class="bx"><h4>${ic('phone')} ติดต่อและที่ตั้ง</h4><div class="ok">โทร ${E(s.tel||'ยังไม่ระบุเบอร์')}<br>${E(s.z)}</div>${s.source?`<div class="dn">ข้อมูลอ้างอิงจาก ${E(s.sourceKind||'แหล่งข้อมูลสาธารณะ')} <a href="${E(s.source)}" target="_blank" rel="noopener" style="color:var(--o)">ตรวจสอบแหล่งข้อมูล</a> · โปรดสอบถามร้านเพื่อยืนยันราคาและเวลา${s.priceDate?' · ราคาอ้างอิง ณ '+E(s.priceDate):''} </div>`:''}</div>
 <div class="row">${(s.tel||'').replace(/\D/g,'').length>=9?`<a class="btn o" href="tel:${s.tel.replace(/\D/g,'')}">โทร</a>`:`<span class="btn o" aria-disabled="true">โทร</span>`}<a class="btn" target="_blank" rel="noopener" href="${E(directions(s))}">นำทาง Google Maps</a></div>
 <div class="bx" id="review-section"><h4>${ic('rev')} รีวิวจากผู้ใช้</h4>${externalReviews(s)}<div id="rvl"></div><div class="rvf" style="margin-top:10px"><b>เขียนรีวิวโดยไม่ต้องสมัครสมาชิก</b><div class="sts" id="sts">${starH()}</div><input id="rn" maxlength="40" placeholder="ชื่อสำหรับรีวิว" aria-label="ชื่อสำหรับรีวิว" required><textarea id="rx" rows="3" maxlength="400" placeholder="เล่าให้ฟังหน่อยว่าร้านนี้เป็นอย่างไร (ไม่บังคับ)" aria-label="ข้อความรีวิว"></textarea><label>แนบรูปรีวิว (สูงสุด 5 รูป)<input id="review-files" type="file" accept="image/*" multiple></label><div class="upload-preview" id="review-preview"></div><button class="btn" data-sub="${E(id)}">ส่งรีวิว</button><div class="dn" id="rm">ไม่ต้องสมัครสมาชิก ไม่ต้องใส่เบอร์โทรหรืออีเมล · รีวิวเก็บในฐานข้อมูลกลาง</div></div></div></div>`;
 rvList(id);gasReviews(id);updateCalc(true);reviewFiles=[];lockDetailPage();$('#sh').classList.add('on');$('#sp').scrollTop=0;$('.detail-topbar .cl').focus({preventScroll:true});if(reviewJump){reviewJump=false;requestAnimationFrame(()=>scrollDetailTo('review-section'))}}
@@ -1468,12 +1468,15 @@ $('#open-merchant').onclick = () => {
 const merchantForm = $('#merchant-profile'), merchantStatus = $('#merchant-status');
 let merchantKey = '', merchantShop = null;
 merchantForm.elements.dz.innerHTML = '<option value="">เลือกอำเภอ</option>' + UDON_DISTRICTS.features.map(f => '<option>'+E(f.properties.name_th)+'</option>').join('');
-function showMerchant(key, profile) {
+function showMerchant(key, profile, claims=[]) {
   merchantKey = key;
   merchantShop = profile;
   $('#merchant-access').hidden = !!key;
   merchantForm.hidden = !key;
   merchantForm.reset();
+  $('#claim-form').hidden=!key;
+  $('#claim-form select').innerHTML=SH.filter(s=>s.id.startsWith('real-')).map(s=>op(s.id,s.n,'')).join('');
+  $('#claim-state').textContent=claims.map(c=>(SH.find(s=>s.id===c.shopId)?.n||c.shopId)+' · '+({pending:'รอแอดมินอนุมัติ',approved:'อนุมัติแล้ว',rejected:'ไม่อนุมัติ'}[c.status]||c.status)).join(' / ');
   $('#merchant-key').value = key;
   $('#merchant-key').type = 'password';
   $('#merchant-reveal').textContent = 'แสดงรหัสเข้าร้าน';
@@ -1486,12 +1489,32 @@ async function accessMerchant(action, key) {
   merchantStatus.textContent = 'กำลังเชื่อมต่อ…';
   try {
     const result = await gasCall(action,{key});
-    showMerchant(key,result.profile);
+    showMerchant(key,result.profile,result.claims);
     $('#merchant-login').reset();
     merchantStatus.textContent = action === 'merchantRegister' ? 'สมัครแล้ว กดแสดงรหัสและเก็บไว้ก่อนออกจากหน้านี้' : 'เข้าสู่ระบบแล้ว';
   } catch (err) { merchantStatus.textContent = err.message; }
   finally { buttons.forEach(b => b.disabled = false); }
 }
+document.addEventListener('click',e=>{
+ const button=e.target.closest('[data-claim-shop]');
+ if(!button)return;
+ const id=button.dataset.claimShop;
+ location.hash='promo';
+ $('#merchant-panel').open=true;
+ $('#claim-form select').value=id;
+ requestAnimationFrame(()=>$('#merchant-panel').scrollIntoView({block:'start'}));
+ merchantStatus.textContent=merchantKey?'ส่งคำขอสิทธิ์แก้ไขร้านด้านล่าง':'สมัครหรือเข้าสู่ระบบก่อนส่งคำขอสิทธิ์แก้ไขร้าน';
+});
+$('#claim-form').onsubmit=async e=>{
+ e.preventDefault();
+ const button=e.currentTarget.querySelector('button');
+ button.disabled=true;
+ try{
+ const r=await gasCall('merchantClaim',{key:merchantKey,...Object.fromEntries(new FormData(e.currentTarget))});
+ $('#claim-state').textContent='ส่งคำขอแล้ว รอแอดมินอนุมัติ เข้าสู่ระบบอีกครั้งเพื่อตรวจสอบสิทธิ์';
+ }catch(err){$('#claim-state').textContent=err.message}
+ finally{button.disabled=false}
+};
 $('#merchant-login').onsubmit = e => {
   e.preventDefault();
   accessMerchant('merchantLogin',e.currentTarget.elements.key.value.trim());
@@ -1522,7 +1545,7 @@ merchantForm.onsubmit = async e => {
   buttons.forEach(b=>b.disabled=true);
   merchantStatus.textContent = 'กำลังบันทึก…';
   try {
-    const result = await gasCall('merchantSave',{key:merchantKey,profile});
+    const result = await gasCall('merchantSave',{key:merchantKey,shopId:merchantShop?.id,profile});
     merchantShop = result.profile;
     SH = [...SH.filter(s=>s.id!==merchantShop.id),merchantShop];
     all();
@@ -1575,7 +1598,7 @@ $('#ca').addEventListener('scroll',()=>{if(Date.now()<mobileSyncUntil||Date.now(
 let taps=0,tt;$('#pt').onclick=()=>{taps++;clearTimeout(tt);tt=setTimeout(()=>taps=0,2500);if(taps>=10){taps=0;openAdmin()}};
 const fld=(k,l,v,ty='text',w='')=>`<label class="${w}">${l}<input data-k="${k}" type="${ty}" value="${E(v??'')}"></label>`;
 const chk=(k,l,v)=>`<label class="k"><input type="checkbox" data-k="${k}"${v?' checked':''}>${l}</label>`;
-async function openAdmin(){const a=$('#ap');$('#ad').classList.add('on');a.innerHTML='<h2>หลังบ้านแอดมิน</h2><p>จัดการร้านและตรวจสอบรีวิวที่ Google Sheets ด้วยบัญชีเจ้าของเท่านั้น เพื่อป้องกันการแก้ไขจากผู้ใช้ทั่วไป</p><button class="btn" data-adx>ปิด</button>'}
+async function openAdmin(){const a=$('#ap');$('#ad').classList.add('on');a.innerHTML='<h2>หลังบ้านแอดมิน</h2><p>คำขออ้างสิทธิ์อยู่ในตาราง Claims ของฐานข้อมูลส่วนตัว ตรวจสอบผู้ขอและหลักฐาน แล้วเปลี่ยน status จาก pending เป็น approved เพื่ออนุมัติ หรือ rejected เพื่อปฏิเสธ เจ้าของร้านเข้าสู่ระบบอีกครั้งเพื่อรับสิทธิ์ <a class="btn" href="https://docs.google.com/spreadsheets/d/1jWHZ0KWb4MuJC9pRVQ8FndFmWdWS_iDI1CIDB68Y2YM/edit" target="_blank" rel="noopener">เปิดการตั้งค่าแอดมินและคำขออ้างสิทธิ์</a></p><button class="btn" data-adx>ปิด</button>'}
  
 function renderSetEditor(){const w=$('#set-editor-list');if(!w)return;w.innerHTML=editSets.map((x,i)=>`<div class="set-editor"><div class="row" style="justify-content:space-between;align-items:center"><b>ชุด / ราคา ${i+1}</b><button class="btn o" type="button" data-set-remove="${i}">ลบชุด</button></div><div class="set-grid"><label class="full">ชื่อชุด<input data-set-idx="${i}" data-set-field="name" value="${E(x.name||'')}" placeholder="เช่น ชุด 299"></label><label>ราคา (บาท)<input data-set-idx="${i}" data-set-field="p" type="number" min="0" value="${E(x.p??'')}"></label><label>คิดราคา<select data-set-idx="${i}" data-set-field="unit">${op('set','ต่อชุด',x.unit||'set')}${op('person','ต่อคน',x.unit)}${op('buffet','บุฟเฟ่ต์ / คน',x.unit)}${op('kg','ต่อกิโลกรัม',x.unit)}</select></label><label>สำหรับกี่คน (ถ้าทราบ)<input data-set-idx="${i}" data-set-field="serves" type="number" min="1" value="${E(x.serves??'')}"></label><label class="full">รายการอาหารในชุด<textarea data-set-idx="${i}" data-set-field="desc" rows="2">${E(x.desc||'')}</textarea></label><label class="full">รูปโปสเตอร์ / เมนู<input type="file" accept="image/*" data-set-image="${i}"></label>${x.file?`<span class="photo-hint">เลือกไฟล์แล้ว: ${E(x.file.name)}</span>`:safeMedia(x.image)?`<img src="${E(x.image)}" alt="รูปเมนู">`:''}</div></div>`).join('')}
 function renderShopPhotos(){const w=$('#shop-upload-preview');if(!w)return;for(const a of w.querySelectorAll('img'))if(a.src.startsWith('blob:'))URL.revokeObjectURL(a.src);w.innerHTML=editPhotos.map((x,i)=>`<div class="photo-item"><img src="${E(typeof x==='string'?x:URL.createObjectURL(x))}" alt="รูปร้าน ${i+1}"><button type="button" data-remove-shop="${i}" aria-label="ลบรูป">×</button></div>`).join('');const c=$('#shop-photo-count');if(c)c.textContent=`${editPhotos.length}/20 รูป · รูปแรกใช้เป็นภาพหน้าปก`}
