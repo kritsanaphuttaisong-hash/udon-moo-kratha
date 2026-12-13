@@ -1643,6 +1643,13 @@ footer{border-top:0;position:relative;padding-top:30px}footer::before{content:""
  /* การ์ดแคบ: ป้ายเขียวชิดขอบบน โลโก้หลบลง ตัวนับรูปซ่อน (ลูกศรบอกอยู่แล้วว่ามีหลายรูป) */
  .card .ph .pick-flag,.mc .ph .pick-flag{top:0}.card.picked .card-photo-count{display:none}.card.picked .ph .card-photo img.shop-logo{padding:40px 14px 8px}.card .ph:has(.pick-flag) .bd{top:42px}
 }
+/* จอเล็กซ่อนภาพประกอบ แต่ป้ายเขียวต้องอยู่: เหลือช่องรูปเป็นแถบป้ายบาง ๆ */
+@media(max-width:900px){
+ .card .ph:has(.illustrative-photo):has(.pick-flag){display:block;height:auto;min-height:0;aspect-ratio:auto;background:none;overflow:visible}
+ .card .ph:has(.illustrative-photo):has(.pick-flag)>:not(.pick-flag){display:none}
+ .card .ph:has(.illustrative-photo):has(.pick-flag)::after{content:none}
+ .card .ph:has(.illustrative-photo) .pick-flag{position:relative;top:0}
+}
 </style>
 </head>
 <body>
