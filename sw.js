@@ -1,6 +1,6 @@
 /* Udon Native PWA shell. Only first-party static files are cached.
    Live database requests and OpenStreetMap tiles are always network requests. */
-const VERSION='udon-native-shell-20261213-v7';
+const VERSION='udon-native-shell-20261213-v8';
 const BASE=self.registration.scope;
 const shell=new URL('index.html',BASE).href;
 const staticFiles=['manifest.webmanifest','icons/icon-192.png','icons/icon-512.png','icons/icon-maskable-512.png'].map(x=>new URL(x,BASE).href);
