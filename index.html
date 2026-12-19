@@ -2812,7 +2812,11 @@ function adminApp(password,data){
  go('home')}
 
 /* Google Sheets production data */
-$$('.fpw').forEach(w=>w.innerHTML=fpHtml());addEventListener('hashchange',route);all();route();gasRefresh();
+$$('.fpw').forEach(w=>w.innerHTML=fpHtml());addEventListener('hashchange',route);all();
+const initialShopHash=location.hash;
+if(/^#shop-[\w-]+$/.test(initialShopHash)){
+ gasRefresh().finally(()=>{if(location.hash===initialShopHash&&!cur)route()});
+}else{route();gasRefresh()}
 if(last==='home')requestLocation();setInterval(()=>{if(!cur&&!$('#ad').classList.contains('on'))gasRefresh()},90000);
 /* Installable PWA: native prompt where supported, instructions otherwise. */
 let installPrompt=null;
