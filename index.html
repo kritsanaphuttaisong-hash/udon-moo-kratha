@@ -1758,6 +1758,14 @@ footer{border-top:0;position:relative;padding-top:30px}footer::before{content:""
 @media(max-width:1100px){.adm-line{grid-template-columns:minmax(0,1fr);gap:0;padding-bottom:12px}.adm-line .adm-row{padding-bottom:6px}.adm-acts{flex-wrap:wrap}}
 @media(max-width:640px){.adm-acts>*{flex:1 1 auto;min-height:44px;padding:0 10px}.adm-line .pill:not(.visible){display:inline-flex}.pm-own .btn{width:100%}}
 .pm,.pm b,.pm span{color:var(--ink)}.pm span{font-size:15px}
+
+#merchant-types{margin:0;padding:10px;border:1px solid var(--ln);border-radius:10px}
+#merchant-types .type-options{display:flex;flex-wrap:wrap;gap:5px 14px}
+#merchant-types .type-options label{display:inline-flex;align-items:center;gap:6px;margin:0;min-height:36px}
+#merchant-types input{width:auto;margin:0;accent-color:var(--o)}
+#merchant-pin{padding:10px;border:1px solid var(--ln);border-radius:10px}
+#merchant-pin summary{cursor:pointer;font-weight:700}
+#merchant-map{position:relative;z-index:0;height:230px;margin-top:8px;border-radius:8px;background:var(--tg)}
 </style>
 </head>
 <body>
@@ -1812,20 +1820,20 @@ footer{border-top:0;position:relative;padding-top:30px}footer::before{content:""
 <div class="pg" id="pg" style="margin:16px 0 40px"></div><div class="pm-own"><div><h2>ร้านของคุณมีโปร?</h2><p>ลงโปรได้เฉพาะร้านที่มีบัญชี เข้าสู่ระบบร้านแล้วตั้งวันและเวลาหมดได้เอง</p></div><button type="button" class="btn" data-go="owner">ไปหน้าเจ้าของร้าน</button></div></section>
 <section class="view" id="v-vote"><div class="toolbar decorated-toolbar"><div class="page-heading"><img data-i="ic3" alt=""><div><h1>โหวตร้านกับเพื่อน</h1><p>เลือกไว้หลายร้าน ส่งลิงก์ให้เพื่อนช่วยกันตัดสิน</p></div></div></div><div id="vote-body"></div></section>
 <section class="view" id="v-owner"><div class="toolbar decorated-toolbar"><div class="page-heading"><img data-i="pot" alt=""><div><h1>สำหรับเจ้าของร้าน</h1><p>เปิดร้านหมูกระทะในอุดรธานีอยู่ใช่ไหม? เอาร้านมาลงเว็บนี้ให้ลูกค้าหาเจอ แล้วแก้ข้อมูลร้านเองได้ทุกเมื่อ</p></div></div></div>
-<div class="own-who"><section><h2>หน้านี้สำหรับใคร</h2><p>เจ้าของร้าน ผู้จัดการ หรือคนดูแลเพจของร้านหมูกระทะ ปิ้งย่าง ชาบู ในจังหวัดอุดรธานี</p></section><section><h2>ลงร้านแล้วทำอะไรได้</h2><ul><li>ร้านขึ้นในหน้ารวมร้านและบนแผนที่ ลูกค้ากดโทรและนำทางมาได้</li><li>ใส่รูปร้านได้ 10 รูป แก้เวลาเปิดปิดและเบอร์โทรเอง</li><li>ส่งโปรโมชั่นให้ขึ้นหน้าเว็บ</li></ul></section><section class="no"><h2>แค่หาร้านกิน?</h2><p>ลูกค้าไม่ต้องสมัคร เลือกดูร้านได้เลย</p><button type="button" class="btn o" data-go="shops">ดูร้านทั้งหมด</button></section></div>
+<div class="own-who"><section><h2>หน้านี้สำหรับใคร</h2><p>เจ้าของร้าน ผู้จัดการ หรือคนดูแลเพจของร้านหมูกระทะ ปิ้งย่าง ชาบู ในจังหวัดอุดรธานี</p></section><section><h2>ลงร้านแล้วทำอะไรได้</h2><ul><li>ร้านขึ้นในหน้ารวมร้านและบนแผนที่ ลูกค้ากดโทรและนำทางมาได้</li><li>ใส่รูปร้านได้ 10 รูป แก้เวลาเปิดปิดและเบอร์โทรเอง</li><li>เผยแพร่โปรโมชั่นของร้านและตั้งเวลาหมดได้เอง</li></ul></section><section class="no"><h2>แค่หาร้านกิน?</h2><p>ลูกค้าไม่ต้องสมัคร เลือกดูร้านได้เลย</p><button type="button" class="btn o" data-go="shops">ดูร้านทั้งหมด</button></section></div>
 <h2 class="own-how">วิธีลงร้าน</h2>
-<div class="own"><ol><li><b>สมัครและเก็บรหัสเข้าร้าน</b><p>รหัสหนึ่งชุดดูแลร้านได้หนึ่งร้าน คัดลอกเก็บไว้ในไลน์หรือโน้ตของคุณ</p></li><li><b>กรอกชื่อร้าน เวลา รูป และหมุดแผนที่</b><p>ยืนอยู่ที่ร้านแล้วกดใช้พิกัดได้เลย บันทึกแล้วร้านขึ้นเว็บทันที</p></li><li><b>ส่งโปรโมชั่น</b><p>ตั้งวันและเวลาหมดเองได้ แอดมินตรวจแล้วขึ้นเว็บทันที</p></li><li><b>ร้านมีอยู่ในเว็บแล้ว?</b><p>สมัครก่อน แล้วส่งคำขอสิทธิ์แก้ไขพร้อมหลักฐาน เช่น ลิงก์เพจร้าน</p></li></ol><div class="contribute-panel" id="merchant-panel"><div id="merchant-access"><h2>เพิ่งมาครั้งแรก</h2><p>กดปุ่มเดียวได้รหัสเข้าร้านทันที ไม่ต้องใช้อีเมลหรือเบอร์โทร รหัสนี้เหมือนกุญแจร้าน ใช้กลับเข้ามาแก้ข้อมูลครั้งต่อไป</p><button class="btn" id="merchant-register" type="button">สมัครร้านใหม่</button>
+<div class="own"><ol><li><b>สมัครและเก็บรหัสเข้าร้าน</b><p>รหัสหนึ่งชุดดูแลร้านได้หนึ่งร้าน คัดลอกเก็บไว้ในไลน์หรือโน้ตของคุณ</p></li><li><b>กรอกชื่อร้าน เวลา รูป และหมุดแผนที่</b><p>ใช้ตำแหน่งปัจจุบันหรือแตะเลือกหมุดบนแผนที่ บันทึกแล้วร้านขึ้นเว็บทันที</p></li><li><b>ส่งโปรโมชั่น</b><p>เผยแพร่ได้ทันที หรือตั้งวันและเวลาเริ่ม–หมดโปร</p></li><li><b>ร้านมีอยู่ในเว็บแล้ว?</b><p>สมัครก่อน แล้วส่งคำขอสิทธิ์แก้ไขพร้อมหลักฐาน เช่น ลิงก์เพจร้าน</p></li></ol><div class="contribute-panel" id="merchant-panel"><div id="merchant-access"><h2>เพิ่งมาครั้งแรก</h2><p>กดปุ่มเดียวได้รหัสเข้าร้านทันที ไม่ต้องใช้อีเมลหรือเบอร์โทร รหัสนี้เหมือนกุญแจร้าน ใช้กลับเข้ามาแก้ข้อมูลครั้งต่อไป</p><button class="btn" id="merchant-register" type="button">สมัครร้านใหม่</button>
 <h2 style="margin-top:30px">มีรหัสเข้าร้านแล้ว</h2>
 <form id="merchant-login"><label class="wide">รหัสเข้าร้าน<input name="key" type="password" autocomplete="current-password" required minlength="48" maxlength="48"></label><button class="btn o" type="submit">เข้าสู่ระบบร้าน</button></form></div>
 <form id="merchant-profile" hidden><div class="keybox wide"><b>เก็บรหัสนี้ไว้ให้ดี</b><label>รหัสเข้าร้าน ใช้กลับมาแก้ข้อมูลครั้งหน้า ถ้าหายจะกู้คืนไม่ได้<input id="merchant-key" type="password" readonly></label><div class="r"><button class="btn" type="button" id="merchant-copy">คัดลอกรหัส</button><button class="btn o" type="button" id="merchant-reveal">แสดงรหัสเข้าร้าน</button></div></div>
-<label class="wide">ชื่อร้าน<input name="n" maxlength="100" required></label><label>อำเภอ<select name="dz" required></select></label><label>โทรศัพท์<input name="tel" type="tel" maxlength="24"></label>
+<label class="wide">ชื่อร้าน<input name="n" maxlength="100" required></label><fieldset class="wide" id="merchant-types"><legend>ประเภทร้าน (เลือกได้หลายข้อ)</legend><div class="type-options"><label><input name="ty" type="checkbox" value="หมูกระทะ">หมูกระทะ</label><label><input name="ty" type="checkbox" value="ปิ้งย่าง">ปิ้งย่าง / บาร์บีคิว</label><label><input name="ty" type="checkbox" value="ชาบู">ชาบู</label><label><input name="ty" type="checkbox" value="เกาหลี">ปิ้งย่างเกาหลี</label><label><input name="ty" type="checkbox" value="สุกี้">สุกี้</label><label><input name="ty" type="checkbox" value="แจ่วฮ้อน">แจ่วฮ้อน / จิ้มจุ่ม</label><label><input name="ty" type="checkbox" value="หม่าล่า">หม่าล่าปิ้งย่าง / หม้อไฟ</label></div></fieldset><label>อำเภอ<select name="dz" required></select></label><label>โทรศัพท์<input name="tel" type="tel" maxlength="24"></label>
 <label>เวลาเปิด<input name="oh" type="time"></label><label>เวลาปิด<input name="ch" type="time"></label><label class="wide">แนะนำร้าน<textarea name="d" maxlength="400"></textarea></label><label class="wide">ที่อยู่<input name="z" maxlength="250" required></label><label>ละติจูด<input name="la" type="number" step="any" min="-90" max="90" required></label><label>ลองจิจูด<input name="lo" type="number" step="any" min="-180" max="180" required></label>
-<div class="wide" role="group" aria-label="รูปร้าน"><b>รูปร้าน (สูงสุด 10 รูป)</b><div id="merchant-photos"></div></div>
+<details class="wide" id="merchant-pin"><summary>เลือกตำแหน่งบนแผนที่</summary><p class="dn">แตะแผนที่หรือลากหมุดไปที่หน้าร้าน</p><div id="merchant-map" aria-label="แผนที่เลือกตำแหน่งร้าน"></div></details><div class="wide" role="group" aria-label="รูปร้าน"><b>รูปร้าน (สูงสุด 10 รูป)</b><div id="merchant-photos"></div></div>
 <button class="btn o" type="button" id="merchant-location">ใช้พิกัดที่ฉันยืนอยู่</button><button class="btn" type="submit">บันทึกข้อมูลร้าน</button><button class="btn o" type="button" id="merchant-promo">ลงโปรโมชั่นร้านนี้</button><button class="btn o" type="button" id="merchant-logout">ออกจากระบบ</button></form>
 <form id="claim-form" hidden><h3>ขอสิทธิ์แก้ไขร้านที่มีอยู่</h3><label>เลือกร้าน<select name="shopId" required></select></label><label>ชื่อผู้ขอ<input name="name" maxlength="100" required></label><label>เบอร์โทรหรือช่องทางติดต่อ<input name="contact" maxlength="150" required></label><label class="wide">หลักฐานความเป็นเจ้าของร้าน<textarea name="evidence" maxlength="600" required placeholder="ลิงก์เพจร้าน หรือข้อมูลสำหรับให้แอดมินตรวจสอบ"></textarea></label><button class="btn" type="submit">ส่งคำขอให้แอดมินอนุมัติ</button><p id="claim-state" role="status"></p></form><p role="status" id="merchant-status"></p></div></div>
-<div class="contribute-panel" id="promo-suggest" hidden><h2>ลงโปรโมชั่น</h2><p>ร้าน <b id="own-shop"></b> · แอดมินตรวจก่อน แล้วโปรขึ้นเว็บทันที</p><form id="promo-submit-form"><label class="wide">หัวข้อโปรโมชั่น<input name="title" maxlength="100" required placeholder="เช่น มา 4 จ่าย 3"></label><label class="wide">รายละเอียดและเงื่อนไข<textarea name="detail" rows="3" maxlength="600" required placeholder="ราคา เงื่อนไข และสิ่งที่ได้รับ"></textarea></label>
+<div class="contribute-panel" id="promo-suggest" hidden><h2>ลงโปรโมชั่น</h2><p>ร้าน <b id="own-shop"></b> · เผยแพร่ได้ทันทีหรือตั้งเวลาเริ่ม</p><form id="promo-submit-form"><label class="wide">หัวข้อโปรโมชั่น<input name="title" maxlength="100" required placeholder="เช่น มา 4 จ่าย 3"></label><label class="wide">รายละเอียดและเงื่อนไข<textarea name="detail" rows="3" maxlength="600" required placeholder="ราคา เงื่อนไข และสิ่งที่ได้รับ"></textarea></label>
 <div class="wide pm-set"><label>หมดเวลาเมื่อไร<input name="until" type="datetime-local"></label><div role="group" aria-label="เลือกเวลาหมดแบบเร็ว"><button type="button" data-until="0" aria-pressed="false">คืนนี้</button><button type="button" data-until="3" aria-pressed="false">3 วัน</button><button type="button" data-until="7" aria-pressed="false">7 วัน</button><button type="button" data-until="30" aria-pressed="false">30 วัน</button><button type="button" data-until="-1" aria-pressed="false">ไม่กำหนด</button></div></div>
-<label>เริ่มเมื่อไร (ไม่ใส่คือเริ่มเลย)<input name="from" type="datetime-local"></label><label>ลิงก์โพสต์ของร้าน (ไม่ใส่ก็ได้)<input name="source" type="url" maxlength="500" placeholder="https://..."></label><label class="wide">รูปโปรโมชั่น (ไม่ใส่ก็ได้ ไม่เกิน 8 MB)<input id="promo-photo" type="file" accept="image/jpeg,image/png,image/webp"></label><button class="btn" type="submit">ส่งโปรโมชั่น</button><span id="promo-submit-status" class="contribute-status" role="status" aria-live="polite"></span></form><div id="own-list"></div></div></section>
+<label>เริ่มเมื่อไร (ไม่ใส่คือเริ่มเลย)<input name="from" type="datetime-local"></label><label>ลิงก์โพสต์ของร้าน (ไม่ใส่ก็ได้)<input name="source" type="url" maxlength="500" placeholder="https://..."></label><label class="wide">รูปโปรโมชั่น (ไม่ใส่ก็ได้ ไม่เกิน 8 MB)<input id="promo-photo" type="file" accept="image/jpeg,image/png,image/webp"></label><button class="btn" type="submit">เผยแพร่โปรโมชั่น</button><span id="promo-submit-status" class="contribute-status" role="status" aria-live="polite"></span></form><div id="own-list"></div></div></section>
 <section class="view" id="v-reviews"><div class="toolbar decorated-toolbar"><div class="page-heading"><img data-i="heartArt" alt=""><div><span class="local-kicker">เสียงจากสายหมูกระทะ</span><h1>รีวิวจากผู้ใช้</h1></div></div><img class="heading-local-art" data-i="udonCollage" alt=""></div><div class="contribute-panel"><h2>มาเล่าความแซ่บให้ฟังแน!</h2><p>เลือกชื่อร้าน ให้ดาว เขียนรีวิว และแนบภาพได้สูงสุด 5 รูป ไม่ต้องสมัครสมาชิก</p><form id="review-start-form"><label>ค้นหาร้าน<input id="review-shop-search" type="search" placeholder="พิมพ์ชื่อร้านหรืออำเภอ"></label><label>เลือกร้าน<select id="review-shop" required><option value="">เลือกร้าน</option></select></label><button class="btn wide" type="submit">เขียนรีวิวร้านนี้</button></form></div><div class="reviews-section-head"><h2>รีวิวจากผู้ใช้เว็บไซต์</h2><p>รีวิวที่ผู้ใช้ส่งผ่านเว็บไซต์นี้</p></div><div class="rv" id="rv" style="margin:16px 0 24px"></div><div class="reviews-section-head"><h2>คะแนนและรีวิวอ้างอิงจากแหล่งภายนอก</h2><p id="source-review-note">คะแนนเดิมจากแหล่งข้อมูลที่ตรวจสอบไว้ ไม่ใช่รีวิวที่เขียนในเว็บไซต์นี้</p></div><div id="source-reviews" class="source-reviews-grid"></div></section>
 <section class="view" id="v-me" aria-label="สมุดสะสมของสมาชิก"><div id="me-body"></div></section>
 <section class="view" id="v-stats" aria-label="สถิติคนเข้าชม"><div id="stats-body"></div></section>
@@ -2085,12 +2093,51 @@ const merchantForm = $('#merchant-profile'), merchantStatus = $('#merchant-statu
 let merchantKey = '', merchantShop = null, requestedShopId = '';
 merchantForm.elements.dz.innerHTML = '<option value="">เลือกอำเภอ</option>' + UDON_DISTRICTS.features.map(f => '<option>'+E(f.properties.name_th)+'</option>').join('');
 let merchantPhotos=null;
+const merchantPin = $('#merchant-pin');
+let merchantMap, merchantMarker;
+function setMerchantPoint(lat, lng) {
+  merchantForm.elements.la.value = lat.toFixed(6);
+  merchantForm.elements.lo.value = lng.toFixed(6);
+  if (merchantMap) merchantMarker.setLatLng([lat,lng]).addTo(merchantMap);
+}
+function syncMerchantPoint() {
+  if (!merchantMap) return;
+  const {la,lo} = merchantForm.elements;
+  const point = {la:la.value,lo:lo.value};
+  if (goodCoord(point)) {
+    merchantMarker.setLatLng([+point.la,+point.lo]).addTo(merchantMap);
+    merchantMap.setView(merchantMarker.getLatLng(),15);
+  } else {
+    merchantMarker.remove();
+    merchantMap.fitBounds(L.geoJSON(UDON_BOUNDARY).getBounds());
+  }
+}
+merchantPin.addEventListener('toggle', () => {
+  if (!merchantPin.open) return;
+  if (!window.L) {
+    $('#merchant-map').textContent = 'โหลดแผนที่ไม่สำเร็จ กรุณากรอกพิกัดหรือใช้ตำแหน่งปัจจุบัน';
+    return;
+  }
+  if (!merchantMap) {
+    merchantMap = L.map('merchant-map');
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap contributors'}).addTo(merchantMap);
+    merchantMarker = L.marker([0,0],{draggable:true});
+    const usePoint = ({lat,lng}) => setMerchantPoint(lat,L.Util.wrapNum(lng,[-180,180],true));
+    merchantMap.on('click', event => usePoint(event.latlng));
+    merchantMarker.on('dragend', () => usePoint(merchantMarker.getLatLng()));
+  }
+  merchantMap.invalidateSize();
+  syncMerchantPoint();
+});
+for (const field of ['la','lo']) merchantForm.elements[field].addEventListener('change',syncMerchantPoint);
+
 function showMerchant(key, profile, claims=[]) {
   merchantKey = key;
   merchantShop = profile;
   $('#merchant-access').hidden = !!key;
   merchantForm.hidden = !key;
   merchantForm.reset();
+  merchantPin.open = false;
   $('#claim-form').hidden=!key;
   $('#claim-form select').innerHTML=SH.filter(s=>s.id.startsWith('real-')).map(s=>op(s.id,s.n,'')).join('');
   if(requestedShopId)$('#claim-form select').value=requestedShopId;
@@ -2101,9 +2148,10 @@ function showMerchant(key, profile, claims=[]) {
   $('#merchant-promo').disabled = !profile; ownPromo();
   merchantPhotos = key ? photoBox($('#merchant-photos'),(profile?.images||[]).filter(safeMedia),async image=>(await newCall('merchantPhoto',{key:merchantKey,image})).url) : null;
   if (profile) for (const field of ['n','dz','tel','z','la','lo','oh','ch','d']) merchantForm.elements[field].value = profile[field] ?? '';
+  for (const input of merchantForm.querySelectorAll('input[name=ty]')) input.checked=(profile?.ty||[]).includes(input.value);
 }
 async function accessMerchant(action, key) {
-  const buttons = $('#merchant-login').querySelectorAll('button');
+  const buttons = $$('#merchant-access button');
   buttons.forEach(b => b.disabled = true);
   merchantStatus.textContent = 'กำลังเชื่อมต่อ…';
   try {
@@ -2152,15 +2200,21 @@ $('#merchant-logout').onclick = () => { showMerchant('',null); merchantStatus.te
 $('#merchant-location').onclick = () => {
   if (!navigator.geolocation) { merchantStatus.textContent = 'กรอกพิกัดร้านด้วยตนเอง'; return; }
   navigator.geolocation.getCurrentPosition(pos=>{
-    merchantForm.elements.la.value = pos.coords.latitude.toFixed(6);
-    merchantForm.elements.lo.value = pos.coords.longitude.toFixed(6);
+    setMerchantPoint(pos.coords.latitude,pos.coords.longitude);
+    if (merchantPin.open) syncMerchantPoint();
     merchantStatus.textContent = 'ตรวจสอบพิกัดแล้วกดบันทึก';
   },()=>merchantStatus.textContent='อ่านตำแหน่งไม่ได้ กรุณากรอกพิกัดร้าน',{timeout:12000,enableHighAccuracy:true});
 };
 merchantForm.onsubmit = async e => {
   e.preventDefault();
   if (merchantPhotos.busy) { merchantStatus.textContent='รอรูปอัปโหลดให้เสร็จก่อนแล้วกดบันทึกอีกครั้ง'; return; }
-  const profile = Object.fromEntries(new FormData(merchantForm)), shots = merchantPhotos.list;
+  const values = new FormData(merchantForm), shots = merchantPhotos.list;
+  const profile = {...Object.fromEntries(values),ty:values.getAll('ty')};
+  if (!profile.ty.length) {
+    merchantStatus.textContent='เลือกประเภทร้านอย่างน้อยหนึ่งข้อ';
+    merchantForm.querySelector('input[name=ty]').focus();
+    return;
+  }
   profile.images = shots;
   const buttons = merchantForm.querySelectorAll('button');
   buttons.forEach(b=>b.disabled=true);
@@ -2168,9 +2222,11 @@ merchantForm.onsubmit = async e => {
   try {
     const result = await gasCall('merchantSave',{key:merchantKey,shopId:merchantShop?.id,profile});
     merchantShop = result.profile;
-    SH = [...SH.filter(s=>s.id!==merchantShop.id),merchantShop];
+    SH = SH.filter(s=>s.id!==merchantShop.id);
+    if (result.visible!==false) SH.push(merchantShop);
     all();
-    merchantStatus.textContent = JSON.stringify(merchantShop.images||[])===JSON.stringify(shots) ? 'บันทึกร้าน รูป และพิกัดแล้ว' : 'บันทึกข้อมูลร้านแล้ว แต่รูปยังไม่เข้า '+NEED_UPDATE;
+    merchantStatus.textContent = result.visible===false ? 'บันทึกข้อมูลแล้ว ร้านนี้ถูกซ่อนจากหน้าเว็บ' : 'บันทึกแล้ว ร้านและหมุดแสดงบนเว็บแล้ว';
+    if (JSON.stringify(merchantShop.images||[])!==JSON.stringify(shots)) merchantStatus.textContent += ' · รูปยังไม่เข้า '+NEED_UPDATE;
   } catch(err) { merchantStatus.textContent = err.message; }
   finally { buttons.forEach(b=>b.disabled=false); $('#merchant-promo').disabled=!merchantShop; ownPromo(); }
 };
@@ -2628,7 +2684,7 @@ document.addEventListener('submit',e=>{const id=e.target.dataset?.ownSave;if(id)
 document.addEventListener('input',e=>{if(e.target.name==='until'&&e.target.form?.id==='promo-submit-form')$$('[data-until]').forEach(b=>b.setAttribute('aria-pressed','false'))});
 $('#promo-submit-form').onsubmit=async e=>{e.preventDefault();const f=e.currentTarget,el=$('#promo-submit-status'),b=f.querySelector('[type=submit]'),v=Object.fromEntries(new FormData(f)),set=(m,on)=>{el.textContent=m;el.dataset.success=on===undefined?'':String(on)};
  if(prMs(v.until,true)<=Date.now())return set('เวลาหมดโปรต้องยังมาไม่ถึง',false);if(prMs(v.until,true)<=prMs(v.from))return set('เวลาหมดโปรต้องอยู่หลังเวลาเริ่ม',false);
- b.disabled=true;set('กำลังส่งโปรโมชั่น…');try{const file=$('#promo-photo').files[0];if(file)v.image=await promotionPhoto(file);const d=await newCall('promotionSubmit',{...v,key:merchantKey});f.reset();ownUntil(7);OWN.list=d.promos;ownDraw();set('ส่งแล้ว แอดมินตรวจเสร็จจะขึ้นเว็บทันที',true)}catch(x){set(x.message||'ส่งไม่สำเร็จ ลองอีกครั้ง',false)}finally{b.disabled=false}};
+ b.disabled=true;set('กำลังเผยแพร่โปรโมชั่น…');try{const key=merchantKey,file=$('#promo-photo').files[0];if(file)v.image=await promotionPhoto(file);const d=await newCall('promotionSubmit',{...v,key});if(d.promotion){PR=[...PR.filter(p=>p.id!==d.id),d.promotion];all()}if(key!==merchantKey)return;f.reset();ownUntil(7);OWN.list=d.promos;ownDraw();set(d.status==='published'?(prMs(v.from)>Date.now()?'บันทึกแล้ว โปรโมชั่นจะแสดงเมื่อถึงเวลาเริ่ม':'เผยแพร่โปรโมชั่นแล้ว'):'ส่งโปรโมชั่นแล้ว',true)}catch(x){set(x.message||'ส่งไม่สำเร็จ ลองอีกครั้ง',false)}finally{b.disabled=false}};
 
 /* ---------- หลังบ้าน ---------- */
 const SHEET_URL='https://docs.google.com/spreadsheets/d/1jWHZ0KWb4MuJC9pRVQ8FndFmWdWS_iDI1CIDB68Y2YM/edit';
