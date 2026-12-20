@@ -1255,6 +1255,7 @@ footer{font-size:15px}
 @keyframes slip{from{transform:translate(-50%,-20%) rotate(-7deg) scale(.7);opacity:0}}
 .slip .top{display:flex;justify-content:space-between;font-size:14px;color:#6B4A38;border-bottom:2px dashed #E3C6A4;padding-bottom:7px}
 .slip h3{font-size:22px;line-height:1.4;font-weight:700;margin:9px 0 3px;color:#B04A06;overflow-wrap:anywhere}
+.slip-note{margin:0 0 6px;font-size:14px;line-height:1.5;color:#6B4A38}
 .slip dl{margin:0;font-size:15px}.slip dl div{display:flex;justify-content:space-between;gap:12px;padding:3px 0}.slip dt{color:#6B4A38}.slip dd{margin:0;font-weight:600;text-align:right}
 .slip .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:11px}.slip .acts .btn{padding:0 8px;font-size:15px;background:#C4560B;border-color:#C4560B;color:#fff}.slip .acts .btn:first-child{grid-column:1/-1}.slip .acts .btn.o{background:none;color:#B04A06}
 
@@ -2353,9 +2354,15 @@ function signName(s){const full=String(s.n||'').trim();const short=full.replace(
 const anyHours=s=>[0,1,2,3,4,5,6].some(d=>windowOf(s,d));
 
 /* กระทะคีบร้าน */
-const PAN={pool:'all',shops:[],busy:false,wantNear:false,hint:0};
-const POOLS=[['all','ทุกร้าน',()=>true],['open','เปิดอยู่',s=>isOpen(s)===true],['cheap','ไม่เกิน ฿250',s=>priceInfo(s)&&priceInfo(s).value<=250],['near','ใกล้ฉัน 5 กม.',s=>distance(s)<=5]];
-const poolList=k=>SH.filter(POOLS.find(p=>p[0]===k)[2]);
+const PAN={pool:'near',shops:[],busy:false,noGps:false,note:'',hint:0};
+const POOLS=[['near','ใกล้ฉัน'],['all','ทุกร้าน',()=>true],['open','เปิดอยู่',s=>isOpen(s)===true],['cheap','ไม่เกิน ฿250',s=>priceInfo(s)&&priceInfo(s).value<=250]];
+/* ร้านละแวกใกล้: เริ่มที่ 3 กม. ถ้ามีไม่ถึง 5 ร้านค่อยขยายวง */
+function nearList(){let a=[];if(gps)for(const km of [3,5,10,20,40]){a=SH.filter(s=>distance(s)<=km);if(a.length>=5)break}return a}
+const poolList=k=>k==='near'?nearList():SH.filter(POOLS.find(p=>p[0]===k)[2]);
+/* รอตำแหน่งก่อนสุ่ม ถ้าไม่ได้ตำแหน่งใน 20 วินาที สุ่มจากทุกร้านแล้วบอกเหตุผล */
+async function nearReady(){PAN.note='';if(PAN.pool!=='near')return;
+ if(!gps&&!PAN.noGps){const b=$('[data-pan-go]');PAN.busy=true;b.disabled=true;b.textContent='กำลังหาตำแหน่ง…';requestLocation();for(let i=0;gpsPending&&i<133;i++)await pause(150);b.disabled=false;b.textContent='คีบให้หน่อย';PAN.busy=false;PAN.noGps=!gps}
+ if(!gps)PAN.note='ยังไม่รู้ตำแหน่งของคุณ เลยสุ่มจากทุกร้าน เปิดสิทธิ์ตำแหน่งแล้วกด “ใกล้ฉัน” ได้เลย';else if(!poolList('near').length)PAN.note='แถวที่คุณอยู่ยังไม่มีร้านในเว็บ เลยสุ่มจากทุกร้าน'}
 /* ชิ้นที่คีบได้ ตีเส้นตามรูปกระทะจริง (พิกัดบนภาพ 1100x733) */
 const PIECES=[
  ['หมูชิ้นบน','380,160 420,140 480,132 560,135 585,150 570,168 500,176 440,185 400,180',480,158],
@@ -2370,26 +2377,26 @@ function panSvg(){const defs=PIECES.map((p,i)=>'<clipPath id="pc'+i+'"><polygon 
  const meat=PIECES.map((p,i)=>'<g class="slice" data-slice="'+i+'" role="button" tabindex="0" aria-label="คีบ'+p[0]+'"><polygon class="hole" points="'+p[1]+'"/><g class="meat" style="transform-origin:'+p[2]+'px '+p[3]+'px"><g clip-path="url(#pc'+i+')"><image href="'+IMG.hero+'" width="1100" height="733"/></g><polygon class="ring" points="'+p[1]+'"/></g></g>').join('');
  return '<svg class="grill" viewBox="0 0 1100 733" preserveAspectRatio="xMidYMid slice" role="group" aria-label="รูปกระทะหมูกระทะ แตะหมูหรือกุ้งเพื่อสุ่มร้าน"><defs>'+defs+'</defs><image href="'+IMG.hero+'" width="1100" height="733"/>'+meat+'<g class="sticks"><path d="M4 6L420-300l14 15L9 14z" fill="#7c4517"/><path d="M8 30L446-246l12 17L14 40z" fill="#b87233"/><path d="M4 6L420-300l5 5z" fill="#dca45f"/></g></svg>'}
 function panInit(){const el=$('#pan');if(!el)return;el.innerHTML=`${panSvg()}<span class="steam" aria-hidden="true"><i></i><i></i><i></i></span><div class="slip" id="slip" role="status" hidden></div>`;
- $('#pan-under').innerHTML=`<div class="pan-say"><h2>คีบหมู ลุ้นร้าน</h2><p>คิดไม่ออก แตะหมูหรือกุ้งในรูปสักชิ้น</p></div><div class="pan-bar" id="pan-bar" role="group" aria-label="เลือกกลุ่มร้านที่จะสุ่ม"></div><button class="btn pan-go" type="button" data-pan-go>คีบให้หน่อย</button><button class="pan-vote" type="button" data-vote-go>หรือให้เพื่อนในไลน์ช่วยโหวต</button>`;
+ $('#pan-under').innerHTML=`<div class="pan-say"><h2>คีบหมู ลุ้นร้าน</h2><p>แตะหมูหรือกุ้งสักชิ้น เดี๋ยวสุ่มร้านแถวนี้ให้</p></div><div class="pan-bar" id="pan-bar" role="group" aria-label="เลือกกลุ่มร้านที่จะสุ่ม"></div><button class="btn pan-go" type="button" data-pan-go>คีบให้หน่อย</button><button class="pan-vote" type="button" data-vote-go>หรือให้เพื่อนในไลน์ช่วยโหวต</button>`;
  const hero=el.closest('.hero');hero.addEventListener('click',e=>{const sl=e.target.closest('[data-slice]'),pool=e.target.closest('[data-pool]');if(e.target===el)return closeSlip();if(sl)return grab(+sl.dataset.slice);if(pool)return setPool(pool.dataset.pool);if(e.target.closest('[data-pan-go]')||e.target.closest('[data-pan-again]')){closeSlip();return autoGrab()}if(e.target.closest('[data-pan-close]'))closeSlip()});
  hero.addEventListener('keydown',e=>{const sl=e.target.closest?.('[data-slice]');if(sl&&(e.key==='Enter'||e.key===' ')){e.preventDefault();grab(+sl.dataset.slice)}});panSync()}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#slip').hidden)closeSlip()});
 function panHint(){if(calm()||document.hidden||PAN.busy||!$('#slip').hidden||!$('#v-home').classList.contains('on'))return;const g=$$('#pan .slice'),x=g[PAN.hint=(PAN.hint+3)%g.length];x.classList.add('wink');setTimeout(()=>x.classList.remove('wink'),900)}
 setInterval(panHint,2600);
-function setPool(k){if(k==='near'&&!gps){PAN.wantNear=true;requestLocation();return}PAN.pool=k;closeSlip();panSync()}
-function panSync(){const bar=$('#pan-bar');if(!bar)return;if(PAN.wantNear&&gps){PAN.wantNear=false;PAN.pool='near'}if(!poolList(PAN.pool).length)PAN.pool='all';
+function setPool(k){PAN.pool=k;PAN.noGps=false;closeSlip();panSync();if(k==='near'&&!gps)requestLocation()}
+function panSync(){const bar=$('#pan-bar');if(!bar)return;if(PAN.pool!=='near'&&!poolList(PAN.pool).length)PAN.pool='all';
  bar.innerHTML=POOLS.map(([k,l])=>{const n=k==='near'&&!gps?null:poolList(k).length;return `<button type="button" data-pool="${k}" aria-pressed="${PAN.pool===k}" ${n===0?'disabled':''}>${l}${n===null?'':' ('+n+')'}</button>`}).join('');
  const on=[F.bt,F.wt,F.dz,F.service,F.sea,F.op,F.kind,...F.ty].filter(Boolean).length,b=$('#f-open');if(b)b.textContent=on?`ตัวกรอง (${on})`:'ตัวกรอง';const d=$('#f-done');if(d)d.textContent=`ดู ${list().length} ร้าน`;const q=$('#q2');if(q&&document.activeElement!==q)q.value=F.q}
 function closeSlip(){$('#slip').hidden=true;$('#pan').classList.remove('has-slip')}
-async function autoGrab(){if(PAN.busy)return;const g=$$('#pan .slice').sort((a,b)=>a.dataset.slice-b.dataset.slice);PAN.busy=true;closeSlip();const end=Math.floor(Math.random()*g.length);
+async function autoGrab(){if(PAN.busy)return;await nearReady();if(PAN.busy)return;const g=$$('#pan .slice').sort((a,b)=>a.dataset.slice-b.dataset.slice);PAN.busy=true;closeSlip();const end=Math.floor(Math.random()*g.length);
  if(!calm()){for(let i=0;i<=g.length+end;i++){g.forEach(x=>x.classList.remove('hot'));g[i%g.length].classList.add('hot');await pause(60+i*10)}}
  PAN.busy=false;grab(end)}
-async function grab(i){if(PAN.busy)return;const pool=poolList(PAN.pool),g=$('#pan [data-slice="'+i+'"]');if(!pool.length||!g)return;PAN.busy=true;closeSlip();let fresh=pool.filter(s=>!PAN.shops.includes(s.id));if(!fresh.length){PAN.shops=[];fresh=pool}const s=fresh[Math.floor(Math.random()*fresh.length)];PAN.shops.push(s.id);$$('#pan .slice').forEach(x=>x.classList.toggle('hot',x===g));
+async function grab(i){if(PAN.busy)return;await nearReady();if(PAN.busy)return;const near=poolList(PAN.pool),pool=near.length?near:poolList('all'),g=$('#pan [data-slice="'+i+'"]');if(!pool.length||!g)return;PAN.busy=true;closeSlip();let fresh=pool.filter(s=>!PAN.shops.includes(s.id));if(!fresh.length){PAN.shops=[];fresh=pool}const s=fresh[Math.floor(Math.random()*fresh.length)];PAN.shops.push(s.id);$$('#pan .slice').forEach(x=>x.classList.toggle('hot',x===g));
  if(!calm()){const st=$('#pan .sticks'),meat=g.querySelector('.meat'),[,,x,y]=PIECES[i],at=(a,b)=>'translate('+(x+a)+'px,'+(y+b)+'px)';st.style.visibility='visible';st.before(g);
   try{await st.animate([{transform:at(260,-260),opacity:0},{transform:at(0,0),opacity:1}],{duration:320,easing:'cubic-bezier(.3,.7,.3,1)',fill:'forwards'}).finished;g.classList.add('gone');const up={duration:460,easing:'cubic-bezier(.45,0,.75,.5)',fill:'forwards'},m=meat.animate([{transform:'none',opacity:1},{transform:'translate(40px,-120px) scale(1.5)',opacity:1,offset:.7},{transform:'translate(60px,-190px) scale(1.7)',opacity:0}],up);await st.animate([{transform:at(0,0),opacity:1},{transform:at(40,-120),opacity:1,offset:.7},{transform:at(60,-190),opacity:0}],up).finished;m.cancel()}finally{st.style.visibility='hidden';g.classList.remove('gone')}}
  g.classList.remove('hot');PAN.busy=false;showSlip(s)}
 function showSlip(s){const el=$('#slip'),q=rate(s),d=distText(s),p=priceInfo(s),st=status(s);const row=(a,b)=>b?`<div><dt>${a}</dt><dd>${b}</dd></div>`:'';
- el.innerHTML=`<div class="top"><span>มื้อนี้ได้ร้าน</span><span>${new Intl.DateTimeFormat('th-TH',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Bangkok'}).format(new Date())} น.</span></div><h3>${E(signName(s))}</h3><dl>${row('อำเภอ',E(s.dz))}${row('คะแนน',q.v?`${q.r.toFixed(1)} จาก ${nf(q.v)} รีวิว`:'')}${row('ราคา',p?displayPrice(s)+' '+E(priceUnit(p)):'ถามร้านก่อนไป')}${row('ตอนนี้',st==='unknown'?'ยังไม่รู้เวลาเปิด โทรถามก่อน':STATUS[st])}${row('ห่างจากคุณ',d)}</dl><div class="acts"><button class="btn" data-o="${E(s.id)}">ดูร้านนี้</button><button class="btn o" type="button" data-topoll="${E(s.id)}">ใส่ในโหวต</button><button class="btn o" type="button" data-pan-again>คีบใหม่</button><button class="btn o" type="button" data-pan-close>ปิด</button></div>`;
+ el.innerHTML=`<div class="top"><span>${PAN.pool==='near'&&!PAN.note?'ได้ร้านใกล้คุณ':'มื้อนี้ได้ร้าน'}</span><span>${new Intl.DateTimeFormat('th-TH',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Bangkok'}).format(new Date())} น.</span></div><h3>${E(signName(s))}</h3>${PAN.note?`<p class="slip-note">${PAN.note}</p>`:''}<dl>${row('อำเภอ',E(s.dz))}${row('คะแนน',q.v?`${q.r.toFixed(1)} จาก ${nf(q.v)} รีวิว`:'')}${row('ราคา',p?displayPrice(s)+' '+E(priceUnit(p)):'ถามร้านก่อนไป')}${row('ตอนนี้',st==='unknown'?'ยังไม่รู้เวลาเปิด โทรถามก่อน':STATUS[st])}${row('ห่างจากคุณ',d)}</dl><div class="acts"><button class="btn" data-o="${E(s.id)}">ดูร้านนี้</button><button class="btn o" type="button" data-topoll="${E(s.id)}">ใส่ในโหวต</button><button class="btn o" type="button" data-pan-again>คีบใหม่</button><button class="btn o" type="button" data-pan-close>ปิด</button></div>`;
  voteChips();el.hidden=false;$('#pan').classList.add('has-slip');el.classList.remove('in');void el.offsetWidth;if(!calm())el.classList.add('in')}
 
 /* แบ่งปันร้าน */
@@ -2408,7 +2415,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,a');if(e.
  else if(d.share)shareShop(d.share,t);
  else if(d.menu!==undefined)$('#more-menu').showModal();
  else if(t.closest('#more-menu')){const m=$('#more-menu');m.close();if(d.act==='theme')$('#thm').click();else if(d.act==='install')$('#pwa-install').click()}
- else if(d.gopan!==undefined){if(last!=='home'||cur)location.hash='home';setTimeout(()=>$('#pan').scrollIntoView({block:'center',behavior:calm()?'auto':'smooth'}),60)}
+ else if(d.gopan!==undefined){if(last!=='home'||cur)location.hash='home';if(!PAN.busy){closeSlip();PAN.pool='near';PAN.noGps=false;setTimeout(()=>{panSync();$('#pan').scrollIntoView({block:'center',behavior:calm()?'auto':'smooth'});setTimeout(autoGrab,calm()?0:350)},60)}}
  else if(t.id==='duck'){const b=t.querySelector('span');b.textContent=QUACK[quackAt++%QUACK.length];b.hidden=false;clearTimeout(quackT);quackT=setTimeout(()=>b.hidden=true,2200);if(!calm())t.animate([{transform:'none'},{transform:'translateY(-16px) rotate(6deg)'},{transform:'none'}],{duration:420,easing:'ease-out'})}});
 $('#more-menu').addEventListener('click',e=>{if(e.target.id==='more-menu')e.target.close()});
 
